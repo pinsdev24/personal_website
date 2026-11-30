@@ -30,6 +30,7 @@ by `next/font` at build time, so the first build needs network access.
 | ------- | --------------------------------------------------------------------------------------------------- |
 | `/`     | Personal field-guide cover with a framed portrait, the thread with illustrated journey spreads and chapter navigation, selected work, field notes (control / robotics / RL and an interactive robot arm), the published paper from the master's research, certifications |
 | `/work` | "The back room": a darker, themed archive of every project, with filter pills and an exit link at both ends |
+| `/mobyia` | Case study of Mobyia: brief, screens, an architecture figure, six engineering decisions, the model evaluation, errata, a dated timeline and what comes next |
 
 The selected-work section keeps a narrow sticky left column (heading, one line,
 filter pills) while the three curated projects scroll on the right; it stacks on
@@ -45,6 +46,14 @@ master's research, certifications, the project list and the footer.
 
 Facts (names, links, dates, screenshots, certificates) come from the previous
 version of this portfolio (still in `src/legacy/`) or from the owner.
+
+### The Mobyia case study
+
+All copy for `/mobyia` lives in [`src/data/mobyia.ts`](src/data/mobyia.ts); every figure comes from the
+plans, audits and benchmarks in the (private) mobyia and transit-be-mcp repositories. The architecture
+figure is an inline SVG in `src/components/case/MobyiaArchitecture.tsx`. Screens are in
+`public/images/mobyia/` (WebP, 780px wide, from the raw App Store captures). A project link whose
+`href` starts with `/` opens in the same tab (see `ProjectLink`).
 
 ### Images
 

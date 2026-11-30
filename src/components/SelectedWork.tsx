@@ -10,6 +10,7 @@ import {
   type CategoryId,
   type Project,
 } from "@/data/site";
+import ProjectLink, { linkArrow } from "./ProjectLink";
 import Reveal from "./Reveal";
 
 function Entry({ project, number }: { project: Project; number: number }) {
@@ -31,18 +32,13 @@ function Entry({ project, number }: { project: Project; number: number }) {
           </div>
         )}
         {link && (
-          <a
+          <ProjectLink
             href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            srContext={project.title}
             className="btn btn-solid absolute bottom-3 right-3 !min-h-0 !px-4 !py-1.5 !text-sm"
           >
-            {link.label} <span aria-hidden="true">↗</span>
-            <span className="sr-only">
-              {" "}
-              — {project.title} (opens in a new tab)
-            </span>
-          </a>
+            {link.label} <span aria-hidden="true">{linkArrow(link.href)}</span>
+          </ProjectLink>
         )}
       </div>
 
@@ -59,16 +55,13 @@ function Entry({ project, number }: { project: Project; number: number }) {
           <p className="mt-2 max-w-xl text-lg text-ink-soft">{project.blurb}</p>
         </div>
         {link && (
-          <a
+          <ProjectLink
             href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
+            hidden
             className="mt-1 hidden h-11 w-11 shrink-0 items-center justify-center border-[1.5px] border-ink text-xl transition-colors hover:bg-ink hover:text-paper sm:flex"
           >
-            ↗
-          </a>
+            {linkArrow(link.href)}
+          </ProjectLink>
         )}
       </div>
     </Reveal>
