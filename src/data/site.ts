@@ -321,6 +321,24 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
+    slug: "mobyia",
+    title: "Mobyia",
+    category: "ai",
+    kind: "Case study · iOS app & cloud backend",
+    blurb:
+      "Belgian public transport in one sentence: an LLM pipeline, a national trip planner across four operators and real-time trip following, shipped alone to a TestFlight beta.",
+    year: "2026",
+    tags: ["SwiftUI", "LLM pipeline", "OpenTripPlanner", "GTFS-RT", "Google Cloud", "Terraform"],
+    image: {
+      src: "/images/mobyia/mobyia-card.webp",
+      alt: "Three Mobyia iPhone screens: a conversation with journey cards, the home screen and a journey with its map",
+    },
+    links: [
+      { label: "Read the case study", href: "/mobyia" },
+      { label: "Product page", href: "https://mobyia.prestilienpindoh.me" },
+    ],
+  },
+  {
     slug: "ariadne-ai",
     title: "Ariadne AI",
     category: "ai",
@@ -503,7 +521,7 @@ export const selected = {
   lede: "Agents, ML and products, built end to end.",
   filterLabel: "Show me",
   /** The curated tier on the home page, in display order (project slugs). */
-  slugs: ["afrik-delices", "ariadne-ai", "studenthub"],
+  slugs: ["mobyia", "afrik-delices", "ariadne-ai", "studenthub"],
   seeMore: "Interested? There is more — open the archive",
 } as const;
 

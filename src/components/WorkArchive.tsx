@@ -11,6 +11,7 @@ import {
   type Project,
 } from "@/data/site";
 import { GridWorld } from "./art/Illustrations";
+import ProjectLink, { linkArrow } from "./ProjectLink";
 
 const ILLUSTRATIONS = { rl: GridWorld } as const;
 
@@ -125,18 +126,9 @@ function Card({
             <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-5 text-[0.95rem] font-semibold">
               {project.links.map((l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="story-link"
-                  >
-                    {l.label} <span aria-hidden="true">↗</span>
-                    <span className="sr-only">
-                      {" "}
-                      — {project.title} (opens in a new tab)
-                    </span>
-                  </a>
+                  <ProjectLink href={l.href} srContext={project.title} className="story-link">
+                    {l.label} <span aria-hidden="true">{linkArrow(l.href)}</span>
+                  </ProjectLink>
                 </li>
               ))}
             </ul>
