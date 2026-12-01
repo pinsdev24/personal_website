@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { certifications, credentials, research } from "@/data/site";
+import type { Content } from "@/data/content";
+import { localeHref, type Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 
-export default function Credentials() {
+export default function Credentials({ c, lang }: { c: Content; lang: Locale }) {
+  const { certifications, credentials, research, ui } = c;
+  const L = (href: string) => localeHref(lang, href);
   return (
     <section
       id="credentials"
@@ -34,10 +37,10 @@ export default function Credentials() {
                 className={i === 0 ? "btn btn-solid !min-h-0 !px-4 !py-1.5 !text-sm" : "story-link text-sm font-semibold"}
               >
                 {l.label} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only"> {ui.opensInNewTab}</span>
               </a>
             ))}
-            <Link href={credentials.paperMore.href} className="story-link text-sm font-semibold">
+            <Link href={L(credentials.paperMore.href)} className="story-link text-sm font-semibold">
               {credentials.paperMore.label} <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -65,7 +68,7 @@ export default function Credentials() {
                     <span className="story-link">
                       {credentials.verify} <span aria-hidden="true">↗</span>
                     </span>
-                    <span className="sr-only"> {c.title} (opens in a new tab)</span>
+                    <span className="sr-only"> {c.title} {ui.opensInNewTab}</span>
                   </span>
                 </a>
               </li>

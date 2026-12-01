@@ -15,7 +15,9 @@ function constrain(x: number, y: number) {
 }
 
 /** A two-link inverse-kinematics study. The needle and thread share one endpoint. */
-export default function ThreadMachine() {
+type Words = { label: string; art: string; note1: string; note2: string; help: string; helpSr: string };
+
+export default function ThreadMachine({ t }: { t: Words }) {
   const id = useId();
   const [target, setTarget] = useState(INITIAL);
   const dx = target.x - BASE.x;
@@ -40,7 +42,7 @@ export default function ThreadMachine() {
       className="thread-machine"
       role="group"
       tabIndex={0}
-      aria-label="Interactive robot arm guiding a sewing needle"
+      aria-label={t.label}
       aria-describedby={`${id}-help`}
       onPointerMove={(event) => {
         if (event.pointerType === "touch") return;
@@ -65,7 +67,7 @@ export default function ThreadMachine() {
         setTarget(constrain(Math.max(75, Math.min(415, x)), Math.max(95, Math.min(305, y))));
       }}
     >
-      <svg viewBox="0 0 480 460" fill="none" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="A mechanical arm holds a needle, pulling a vermilion thread from a spool">
+      <svg viewBox="0 0 480 460" fill="none" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={t.art}>
         <defs>
           <pattern id={`${id}-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
             <circle cx="1" cy="1" r="0.8" fill="var(--color-ink)" opacity="0.18" />
@@ -106,12 +108,12 @@ export default function ThreadMachine() {
           <rect x="-22" y="17" width="44" height="7" rx="2" fill="var(--color-paper-deep)" />
         </g>
         <g fill="var(--color-vermilion)" fontFamily="var(--font-hand)" fontSize="24">
-          <text x="46" y="110" transform="rotate(-7 46 110)">an idea → a little movement</text>
-          <text x="312" y="447" transform="rotate(-4 312 447)">the common thread</text>
+          <text x="46" y="110" transform="rotate(-7 46 110)">{t.note1}</text>
+          <text x="312" y="447" transform="rotate(-4 312 447)">{t.note2}</text>
         </g>
         <path d="M335 425Q314 413 332 393" stroke="var(--color-vermilion)" strokeWidth="1.2" />
       </svg>
-      <p id={`${id}-help`} className="thread-machine-help">Guide the needle <span aria-hidden="true">↗</span><span className="sr-only">. Move your cursor, tap the sketch, or use the arrow keys. Press Home to reset.</span></p>
+      <p id={`${id}-help`} className="thread-machine-help">{t.help} <span aria-hidden="true">↗</span><span className="sr-only">{t.helpSr}</span></p>
     </div>
   );
 }

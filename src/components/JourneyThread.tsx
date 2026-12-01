@@ -2,7 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { journey } from "@/data/site";
+import type { Content } from "@/data/content";
+import { localeHref, type Locale } from "@/i18n/config";
+
+type Words = {
+  chapters: string;
+  hint: string;
+  count: string;
+  endKicker: string;
+  endTitle: string;
+  endCta: string;
+};
 import ImageSlot from "./ImageSlot";
 
 type Geometry = {
@@ -77,7 +87,7 @@ function Doodle({ kind }: { kind: (typeof DOODLES)[number]["kind"] }) {
   );
 }
 
-export default function JourneyThread() {
+export default function JourneyThread({ journey, t, lang }: { journey: Content["journey"]; t: Words; lang: Locale }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLElement>(null);
   const anchorRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -294,11 +304,11 @@ export default function JourneyThread() {
             <p className="max-w-sm text-base text-ink-soft">
               {journey.lede}
             </p>
-            <p className="hand mt-4 text-2xl -rotate-2">a few turns along the way ↓</p>
+            <p className="hand mt-4 text-2xl -rotate-2">{t.hint}</p>
           </div>
         </header>
 
-        <nav ref={indexRef} aria-label="Journey chapters" className="chapter-index">
+        <nav ref={indexRef} aria-label={t.chapters} className="chapter-index">
           {journey.stops.map((stop, i) => (
             <a key={stop.page} href={`#chapter-${i + 1}`} aria-current={!reduced && active === i ? "step" : undefined}>
               <span className="chapter-index-number">{String(i + 1).padStart(2, "0")}</span>
@@ -323,7 +333,7 @@ export default function JourneyThread() {
                 </g>
               </svg>
               <span className="folio !text-ink">
-                {String(total).padStart(2, "0")} chapters, one thread
+                {String(total).padStart(2, "0")} {t.count}
               </span>
             </div>
           </div>
@@ -500,9 +510,9 @@ export default function JourneyThread() {
           </ol>
           <div className="thread-ending relative z-10">
             <span ref={endRef} className="thread-end-knot" aria-hidden="true">✳</span>
-            <p className="folio">The story is still being written</p>
-            <p className="display mt-3 text-3xl sm:text-4xl">What comes next?</p>
-            <Link href="/#contact" className="cover-work-link mt-4">Let’s build it together <span aria-hidden="true">↗</span></Link>
+            <p className="folio">{t.endKicker}</p>
+            <p className="display mt-3 text-3xl sm:text-4xl">{t.endTitle}</p>
+            <Link href={localeHref(lang, "/#contact")} className="cover-work-link mt-4">{t.endCta} <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </div>

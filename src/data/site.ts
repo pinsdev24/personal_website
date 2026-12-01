@@ -66,8 +66,9 @@ export const nav = [
 export const navContact = { label: "Contact", href: "/#contact" } as const;
 
 export const hero = {
-  /** The role, set large. `emphasis` is printed in vermilion italic. */
+  /** The role, set large: `before` + `emphasis` (vermilion italic) + `after`. */
   headline: {
+    before: "",
     emphasis: "AI",
     after: "& software engineer",
   },
@@ -669,3 +670,102 @@ export const about = {
   title: "The longer story.",
   lede: "The home page is the short version. Here is the thread behind it: the chapters, the research and the topics I keep coming back to.",
 } as const;
+
+/** Turns the literal types of `as const` data into plain strings, so a translation can share the shape. */
+export type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly (infer U)[]
+        ? readonly Widen<U>[]
+        : T extends object
+          ? { readonly [K in keyof T]: Widen<T[K]> }
+          : T;
+
+/** Small words used inside components (labels, screen-reader text). */
+export const ui = {
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  mainNav: "Main",
+  mobileNav: "Mobile",
+  downloadCv: "Download CV",
+  opensInNewTab: "(opens in a new tab)",
+  atAGlance: "At a glance",
+  stack: "Stack",
+  education: "Education",
+  backToTop: "Back to top",
+  language: "Language",
+  switchTo: "Français",
+  switchToShort: "FR",
+  journeyChapters: "Journey chapters",
+  journeyHint: "a few turns along the way ↓",
+  all: "All",
+  journeyCount: "chapters, one thread",
+  journeyEndKicker: "The story is still being written",
+  journeyEndTitle: "What comes next?",
+  journeyEndCta: "Let’s build it together",
+  keywords: "Keywords",
+  thesis: "Master's thesis",
+  tags: "Tags",
+  projectsShown: { one: "project shown", other: "projects shown" },
+  caseStudyInEnglish: "",
+  machine: {
+    label: "Interactive robot arm guiding a sewing needle",
+    art: "A mechanical arm holds a needle, pulling a vermilion thread from a spool",
+    note1: "an idea → a little movement",
+    note2: "the common thread",
+    help: "Guide the needle",
+    helpSr: ". Move your cursor, tap the sketch, or use the arrow keys. Press Home to reset.",
+  },
+  workMeta: {
+    title: "All work",
+    description: "Every project in the archive: agents, ML systems, research, products and client sites.",
+  },
+  aboutMeta: {
+    description:
+      "The longer story: founding, shipping and research chapters, the published paper in detail, and the topics I keep coming back to.",
+  },
+};
+
+export const en = {
+  profile,
+  githubArchive,
+  nav,
+  navContact,
+  hero,
+  proofs,
+  experience,
+  skills,
+  journey,
+  fieldNotes,
+  research,
+  certifications,
+  categories,
+  projects,
+  selected,
+  work,
+  contact,
+  credentials,
+  about,
+  ui,
+};
+
+type JourneyStop = {
+  page: string;
+  chapter: string;
+  year: string;
+  title: string;
+  body: string;
+  tag: string;
+  image: ImageSlot | null;
+};
+
+export type Content = Widen<Omit<typeof en, "ui" | "projects" | "categories" | "journey">> & {
+  ui: typeof ui;
+  projects: readonly Project[];
+  categories: typeof categories;
+  journey: Widen<Omit<typeof journey, "stops">> & { stops: readonly JourneyStop[] };
+};

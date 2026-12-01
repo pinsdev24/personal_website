@@ -1,6 +1,8 @@
-import { contact, profile } from "@/data/site";
+import type { Content } from "@/data/content";
+import type { Locale } from "@/i18n/config";
 
-export default function SiteFooter() {
+export default function SiteFooter({ c }: { c: Content; lang: Locale }) {
+  const { contact, profile, ui } = c;
   return (
     <footer id="contact" className="mt-24 border-t-[3px] border-double border-ink">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
@@ -19,7 +21,7 @@ export default function SiteFooter() {
           {profile.cv && (
             <li>
               <a href={profile.cv} download className="btn btn-solid">
-                Download CV <span aria-hidden="true">↓</span>
+                {ui.downloadCv} <span aria-hidden="true">↓</span>
               </a>
             </li>
           )}
@@ -27,7 +29,7 @@ export default function SiteFooter() {
             <li key={l.href}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" className="story-link">
                 {l.label} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only"> {ui.opensInNewTab}</span>
               </a>
             </li>
           ))}
@@ -40,7 +42,7 @@ export default function SiteFooter() {
             © {new Date().getFullYear()} {profile.name} · {profile.location}
           </p>
           <a href="#main" className="folio story-link">
-            Back to top ↑
+            {ui.backToTop} ↑
           </a>
         </div>
       </div>

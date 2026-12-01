@@ -1,4 +1,5 @@
-import { fieldNotes } from "@/data/site";
+import type { Content } from "@/data/content";
+import type { Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 import { ControlLoop, GridWorld, RoverLidar } from "./art/Illustrations";
 import ThreadMachine from "./art/ThreadMachine";
@@ -9,7 +10,8 @@ const ART = {
   rl: GridWorld,
 } as const;
 
-export default function FieldNotes() {
+export default function FieldNotes({ c }: { c: Content; lang: Locale }) {
+  const { fieldNotes, ui } = c;
   return (
     <section
       id="field-notes"
@@ -28,7 +30,7 @@ export default function FieldNotes() {
 
       <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
         {fieldNotes.figures.map((f, i) => {
-          const Art = ART[f.id];
+          const Art = ART[f.id as keyof typeof ART];
           return (
             <li key={f.id}>
               <Reveal delay={i * 90}>
@@ -52,7 +54,7 @@ export default function FieldNotes() {
 
       <Reveal className="field-experiment">
         <div className="field-experiment-art">
-          <ThreadMachine />
+          <ThreadMachine t={ui.machine} />
         </div>
         <div className="field-experiment-copy">
           <p className="folio">{fieldNotes.experiment.kicker}</p>

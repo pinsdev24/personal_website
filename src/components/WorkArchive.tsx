@@ -2,25 +2,27 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import {
-  categories,
-  projects,
-  selected,
-  work,
-  type CategoryId,
-  type Project,
-} from "@/data/site";
+import type { Content } from "@/data/content";
+import { type CategoryId, type Project } from "@/data/site";
+import type { Locale } from "@/i18n/config";
 import { GridWorld } from "./art/Illustrations";
 import ProjectLink, { linkArrow } from "./ProjectLink";
 
 const ILLUSTRATIONS = { rl: GridWorld } as const;
 
-const ordered: readonly Project[] = [
-  ...selected.slugs
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is Project => Boolean(p)),
-  ...projects.filter((p) => !(selected.slugs as readonly string[]).includes(p.slug)),
-];
+type Data = Pick<Content, "projects" | "categories" | "work"> & {
+  slugs: readonly string[];
+  labels: { all: string; tags: string; one: string; other: string };
+};
+
+function order(projects: readonly Project[], slugs: readonly string[]): readonly Project[] {
+  return [
+    ...slugs
+      .map((slug) => projects.find((p) => p.slug === slug))
+      .filter((p): p is Project => Boolean(p)),
+    ...projects.filter((p) => !slugs.includes(p.slug)),
+  ];
+}
 
 function yearSpan(list: readonly Project[]) {
   const years = list.flatMap((p) => (p.year.match(/\d{4}/g) ?? []).map(Number));
@@ -30,9 +32,13 @@ function yearSpan(list: readonly Project[]) {
   return lo === hi ? String(lo) : `${lo}–${hi}`;
 }
 
-export function WorkStats() {
+export function WorkStats({ projects, work }: Pick<Content, "projects" | "work">) {
   const drawers = new Set(projects.map((p) => p.category)).size;
-  const live = projects.filter((p) => p.links.some((l) => l.label === "See it live")).length;
+  // A live demo = a project whose main link is an outside page that is not code or a paper.
+  const live = projects.filter((p) => {
+    const main = p.links[0]?.href ?? "";
+    return /^https?:/.test(main) && !/github\.com|doi\.org/.test(main);
+  }).length;
   const stats = [
     { label: work.stats.projects, value: String(projects.length) },
     { label: work.stats.drawers, value: String(drawers) },
@@ -82,12 +88,17 @@ function Card({
   project,
   number,
   wide,
+  lang,
+  label,
+  tagsLabel,
 }: {
   project: Project;
   number: number;
   wide: boolean;
+  lang: Locale;
+  label?: string;
+  tagsLabel: string;
 }) {
-  const label = categories.find((c) => c.id === project.category)?.label;
   return (
     <li
       id={project.slug}
@@ -112,7 +123,7 @@ function Card({
           </h3>
           <p className="mt-1 text-sm italic text-ink-soft">{project.kind}</p>
           <p className="mt-3 text-[0.97rem] text-ink-soft">{project.blurb}</p>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={tagsLabel}>
             {project.tags.map((t) => (
               <li
                 key={t}
@@ -126,7 +137,7 @@ function Card({
             <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-5 text-[0.95rem] font-semibold">
               {project.links.map((l) => (
                 <li key={l.href}>
-                  <ProjectLink href={l.href} srContext={project.title} className="story-link">
+                  <ProjectLink lang={lang} href={l.href} srContext={project.title} className="story-link">
                     {l.label} <span aria-hidden="true">{linkArrow(l.href)}</span>
                   </ProjectLink>
                 </li>
@@ -139,18 +150,20 @@ function Card({
   );
 }
 
-export default function WorkArchive() {
+export default function WorkArchive({ data, lang }: { data: Data; lang: Locale }) {
+  const { projects, categories, work, slugs, labels } = data;
+  const ordered = useMemo(() => order(projects, slugs), [projects, slugs]);
   const [active, setActive] = useState<CategoryId | "all">("all");
   const statusId = useId();
 
   const drawers = useMemo(
     () => [
-      { id: "all" as const, label: "All", count: ordered.length },
+      { id: "all" as const, label: labels.all, count: ordered.length },
       ...categories
         .map((c) => ({ ...c, count: ordered.filter((p) => p.category === c.id).length }))
         .filter((c) => c.count > 0),
     ],
-    [],
+    [ordered, categories, labels.all],
   );
   const visible =
     active === "all" ? ordered : ordered.filter((p) => p.category === active);
@@ -184,7 +197,7 @@ export default function WorkArchive() {
             ))}
           </div>
           <p id={statusId} role="status" className="sr-only">
-            {visible.length} {visible.length === 1 ? "project" : "projects"} shown
+            {visible.length} {visible.length === 1 ? labels.one : labels.other}
           </p>
 
           <nav aria-label={work.contentsTitle} className="mt-8 hidden md:block">
@@ -211,7 +224,10 @@ export default function WorkArchive() {
             key={p.slug}
             project={p}
             number={i + 1}
-            wide={active === "all" && i < selected.slugs.length}
+            wide={active === "all" && i < slugs.length}
+            lang={lang}
+            label={categories.find((c) => c.id === p.category)?.label}
+            tagsLabel={labels.tags}
           />
         ))}
       </ol>

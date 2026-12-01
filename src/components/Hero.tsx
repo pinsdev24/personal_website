@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { hero, profile, proofs } from "@/data/site";
+import type { Content } from "@/data/content";
+import { localeHref, type Locale } from "@/i18n/config";
 import ProjectLink, { linkArrow } from "./ProjectLink";
 
-export default function Hero() {
+export default function Hero({ c, lang }: { c: Content; lang: Locale }) {
+  const { hero, profile, proofs, ui } = c;
+  const L = (href: string) => localeHref(lang, href);
   return (
     <section aria-labelledby="hero-title" className="cover">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -11,6 +14,7 @@ export default function Hero() {
           <div className="cover-copy">
             <p className="cover-name">{profile.name}</p>
             <h1 id="hero-title" className="display cover-title font-semibold">
+              {hero.headline.before && <span>{hero.headline.before} </span>}
               <em>{hero.headline.emphasis}</em> <span>{hero.headline.after}</span>
             </h1>
             <p className="cover-intro text-ink-soft">{hero.intro}</p>
@@ -19,7 +23,7 @@ export default function Hero() {
               {profile.availability}
             </p>
             <div className="cover-actions">
-              <Link href={hero.cta.primary.href} className="btn btn-solid">
+              <Link href={L(hero.cta.primary.href)} className="btn btn-solid">
                 {hero.cta.primary.label} <span aria-hidden="true">↓</span>
               </Link>
               {profile.cv ? (
@@ -27,7 +31,7 @@ export default function Hero() {
                   {hero.cta.cv} <span aria-hidden="true">↓</span>
                 </a>
               ) : (
-                <Link href={hero.cta.secondary.href} className="btn btn-ghost">
+                <Link href={L(hero.cta.secondary.href)} className="btn btn-ghost">
                   {hero.cta.secondary.label}
                 </Link>
               )}
@@ -35,7 +39,7 @@ export default function Hero() {
             <ul className="cover-links">
               {profile.cv && (
                 <li>
-                  <Link href={hero.cta.secondary.href} className="story-link">
+                  <Link href={L(hero.cta.secondary.href)} className="story-link">
                     {hero.cta.secondary.label}
                   </Link>
                 </li>
@@ -44,7 +48,7 @@ export default function Hero() {
                 <li key={l.href}>
                   <a href={l.href} target="_blank" rel="noopener noreferrer" className="story-link">
                     {l.label} <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> {ui.opensInNewTab}</span>
                   </a>
                 </li>
               ))}
@@ -67,10 +71,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <ul className="proof-strip" aria-label="At a glance">
+        <ul className="proof-strip" aria-label={ui.atAGlance}>
           {proofs.map((p) => (
             <li key={p.value}>
-              <ProjectLink href={p.href} className="proof-item">
+              <ProjectLink lang={lang} href={p.href} className="proof-item">
                 <span className="proof-value">{p.value}</span>
                 <span className="proof-label">
                   {p.label} <span aria-hidden="true">{linkArrow(p.href)}</span>

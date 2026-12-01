@@ -24,6 +24,15 @@ npm run start    # serve the production build
 Node 20+ is recommended. Fonts (Fraunces, Instrument Sans, Caveat) are fetched
 by `next/font` at build time, so the first build needs network access.
 
+## Languages
+
+The site is in English and French. English is served at the plain URLs (`/about`),
+French under `/fr` (`/fr/about`). On a first visit `src/proxy.ts` follows the
+browser language; the FR/EN button in the header switches by hand and remembers
+the choice in a `lang` cookie. English copy is in `src/data/site.ts`, French in
+`src/data/site.fr.ts` (same shape; TypeScript flags a missing field). The Mobyia
+case study is English only for now and says so on the French site.
+
 ## Pages
 
 | Route   | What it is                                                                                          |

@@ -1,7 +1,9 @@
-import { skills } from "@/data/site";
+import type { Content } from "@/data/content";
+import type { Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 
-export default function Skills() {
+export default function Skills({ c }: { c: Content; lang: Locale }) {
+  const { skills } = c;
   return (
     <section
       id="skills"

@@ -6,11 +6,14 @@ import Reveal from "@/components/Reveal";
 import MobyiaArchitecture from "@/components/case/MobyiaArchitecture";
 import { caseStudy as cs, productUrl } from "@/data/mobyia";
 import { profile } from "@/data/site";
+import { notFound } from "next/navigation";
+import { getContent } from "@/data/content";
+import { isLocale, localeHref, type Locale } from "@/i18n/config";
 
 export const metadata: Metadata = {
   title: cs.seo.title,
   description: cs.seo.description,
-  alternates: { canonical: "/mobyia" },
+  alternates: { canonical: "/mobyia", languages: { en: "/mobyia", fr: "/fr/mobyia" } },
   openGraph: {
     title: `${cs.seo.title} · ${profile.name}`,
     description: cs.seo.description,
@@ -81,15 +84,25 @@ function Phone({
   );
 }
 
-export default function MobyiaCaseStudy() {
+export default async function MobyiaCaseStudy({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const lang: Locale = raw;
+  const { ui } = getContent(lang);
   const { hero, sections, labels } = cs;
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-10">
+    // The case study is written in English only for now.
+    <article lang="en" className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-10">
+      {ui.caseStudyInEnglish && (
+        <p lang={lang} className="mb-6 rounded border border-ink/30 bg-card px-4 py-2 text-sm">
+          {ui.caseStudyInEnglish}
+        </p>
+      )}
       {/* Running head */}
       <div className="flex items-center justify-between gap-4 border-b-[3px] border-double border-ink pb-3">
         <p className="folio">{cs.folio}</p>
-        <Link href="/work" className="folio story-link">
+        <Link href={localeHref(lang, "/work")} className="folio story-link">
           <span aria-hidden="true">←</span> {cs.back}
         </Link>
       </div>
@@ -358,7 +371,7 @@ export default function MobyiaCaseStudy() {
       </Reveal>
 
       <p className="mt-10 text-right">
-        <Link href="/work" className="folio story-link">
+        <Link href={localeHref(lang, "/work")} className="folio story-link">
           <span aria-hidden="true">←</span> Back to all work
         </Link>
       </p>

@@ -208,6 +208,28 @@ body {
     font-style: italic;
   }
 
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    min-height: 2rem;
+    padding: 0 0.55rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .lang-switch:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
   .page-card {
     background: var(--color-card);
     border: 1.5px solid var(--color-ink);

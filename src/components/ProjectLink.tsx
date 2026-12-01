@@ -1,15 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NEW_TAB, localeHref, type Locale } from "@/i18n/config";
 
 /** A project link: internal pages (e.g. a case study) stay in the tab; outside links open a new one. */
 export default function ProjectLink({
-  href,
+  lang,
+  href: rawHref,
   className,
   children,
   srContext,
   tabIndex,
   hidden,
 }: {
+  lang: Locale;
   href: string;
   className?: string;
   children: ReactNode;
@@ -19,12 +22,13 @@ export default function ProjectLink({
   /** Duplicate of a visible link: hidden from assistive tech. */
   hidden?: boolean;
 }) {
-  const internal = href.startsWith("/");
+  const internal = rawHref.startsWith("/");
+  const href = localeHref(lang, rawHref);
   const aria = hidden ? { "aria-hidden": true as const, tabIndex: -1 } : { tabIndex };
   const sr = !hidden && (srContext || !internal) && (
     <span className="sr-only">
       {srContext ? ` — ${srContext}` : ""}
-      {internal ? "" : " (opens in a new tab)"}
+      {internal ? "" : ` ${NEW_TAB[lang]}`}
     </span>
   );
 

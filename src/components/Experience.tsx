@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { experience } from "@/data/site";
+import type { Content } from "@/data/content";
+import { localeHref, type Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 
 type Row = {
@@ -11,7 +12,7 @@ type Row = {
   tags?: readonly string[];
 };
 
-function Entry({ row }: { row: Row }) {
+function Entry({ row, newTab, tagsLabel }: { row: Row; newTab: string; tagsLabel: string }) {
   return (
     <li className="grid gap-1 border-t border-ink/20 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
       <p className="folio pt-1">{row.period}</p>
@@ -22,7 +23,7 @@ function Entry({ row }: { row: Row }) {
           {row.href ? (
             <a href={row.href} target="_blank" rel="noopener noreferrer" className="story-link">
               {row.org}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only"> {newTab}</span>
             </a>
           ) : (
             row.org
@@ -30,7 +31,7 @@ function Entry({ row }: { row: Row }) {
         </h3>
         <p className="mt-2 max-w-2xl text-ink-soft">{row.body}</p>
         {row.tags && (
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Focus">
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={tagsLabel}>
             {row.tags.map((t) => (
               <li key={t} className="rounded-full border border-ink/40 px-2.5 py-0.5 text-xs font-semibold">
                 {t}
@@ -43,7 +44,9 @@ function Entry({ row }: { row: Row }) {
   );
 }
 
-export default function Experience() {
+export default function Experience({ c, lang }: { c: Content; lang: Locale }) {
+  const { experience, ui } = c;
+  const L = (href: string) => localeHref(lang, href);
   return (
     <section
       id="experience"
@@ -57,20 +60,20 @@ export default function Experience() {
             {experience.title}
           </h2>
         </div>
-        <Link href={experience.more.href} className="story-link font-semibold">
+        <Link href={L(experience.more.href)} className="story-link font-semibold">
           {experience.more.label} <span aria-hidden="true">→</span>
         </Link>
       </Reveal>
 
       <ol className="mt-8 border-b border-ink/20">
         {experience.roles.map((r) => (
-          <Entry key={r.org} row={r} />
+          <Entry key={r.org} row={r} newTab={ui.opensInNewTab} tagsLabel={ui.stack} />
         ))}
       </ol>
 
-      <h3 className="folio mt-10">Education</h3>
+      <h3 className="folio mt-10">{ui.education}</h3>
       <ol className="mt-2 border-b border-ink/20">
-        <Entry row={experience.education} />
+        <Entry row={experience.education} newTab={ui.opensInNewTab} tagsLabel={ui.stack} />
       </ol>
     </section>
   );
