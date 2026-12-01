@@ -443,42 +443,6 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "ariadne-ai",
-    title: "Ariadne AI",
-    category: "ai",
-    kind: "Agentic system · unfinished prototype",
-    blurb:
-      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts. Paused before launch; the code is public.",
-    year: "2025",
-    tags: ["LangGraph", "Multi-agent", "Human-in-the-loop"],
-    image: {
-      src: "/images/projects/ariadne.webp",
-      alt: "Screenshot of the Ariadne AI career platform",
-    },
-    // The demo server is shut down. Add the public repository here once its URL is known.
-    links: [],
-  },
-  {
-    slug: "mlops-fraud-detection",
-    title: "MLOps Fraud Detection",
-    category: "ml",
-    kind: "Production ML",
-    blurb:
-      "An anomaly model taken beyond the notebook: tracked experiments, containerised inference, automated delivery.",
-    year: "2025",
-    tags: ["XGBoost", "FastAPI", "Docker", "CI/CD"],
-    image: {
-      src: "/images/fraud_detection.png",
-      alt: "Diagram of the MLOps fraud detection pipeline",
-    },
-    links: [
-      {
-        label: "Read the code",
-        href: "https://github.com/pinsdev24/mlops-fraud-detection",
-      },
-    ],
-  },
-  {
     slug: "afrik-delices",
     title: "Afrik Delices",
     category: "product",
@@ -488,8 +452,8 @@ export const projects: readonly Project[] = [
     year: "2023 →",
     tags: ["Product", "Mobile", "AI"],
     image: {
-      src: "/images/afrikdelices.png",
-      alt: "Screenshot of the Afrik Delices website",
+      src: "/images/projects/afrik-delices-hero.webp",
+      alt: "Afrik Delices home page: \"Toute l'Afrique. À votre table.\" beside three phones showing the app",
     },
     links: [{ label: "See it live", href: "https://afrikdelices.com/" }],
   },
@@ -503,12 +467,81 @@ export const projects: readonly Project[] = [
     year: "2025",
     tags: ["RAG", "PDF processing", "Citations"],
     image: {
-      src: "/images/projects/studenthub.webp",
-      alt: "Screenshot of the StudentHub academic assistant",
+      src: "/images/projects/studenthub-chat.webp",
+      alt: "StudentHub: a course's PDFs on the left and the assistant answering with a cited source on the right",
     },
     links: [
       { label: "See it live", href: "https://studenthub-frontend.vercel.app/" },
     ],
+  },
+  {
+    slug: "mlops-fraud-detection",
+    title: "MLOps Fraud Detection",
+    category: "ml",
+    kind: "Production ML",
+    blurb:
+      "An anomaly model taken beyond the notebook: tracked experiments, containerised inference, automated delivery.",
+    year: "2025",
+    tags: ["XGBoost", "FastAPI", "Docker", "CI/CD"],
+    image: {
+      src: "/images/projects/fraud-detection.webp",
+      alt: "Diagram of the pipeline, from transactions to features, XGBoost, MLflow and a FastAPI service in Docker, above a score distribution with a decision threshold",
+    },
+    links: [
+      {
+        label: "Read the code",
+        href: "https://github.com/pinsdev24/mlops-fraud-detection",
+      },
+    ],
+  },
+  {
+    slug: "multitel-rl-xai",
+    title: "Reinforcement learning & explainability",
+    category: "research",
+    kind: "Research internship",
+    blurb:
+      "Reproducible RL experiments with explainability, built with production constraints in mind.",
+    year: "2026",
+    tags: ["TorchRL", "XAI", "Python"],
+    image: null,
+    illustration: "rl",
+    links: [],
+  },
+  {
+    slug: "client-segmentation",
+    title: "Client Segmentation",
+    category: "ml",
+    kind: "Applied ML",
+    blurb:
+      "An unsupervised pipeline that turns purchase behaviour into customer segments a human can actually read.",
+    year: "2024",
+    tags: ["Python", "PCA", "K-Means"],
+    image: {
+      src: "/images/clustering_client.png",
+      alt: "Cluster visualisation of e-commerce customer segments",
+    },
+    links: [
+      {
+        label: "Read the code",
+        href: "https://github.com/pinsdev24/client_segmentation",
+      },
+    ],
+  },
+  {
+    slug: "ariadne-ai",
+    title: "Ariadne AI",
+    category: "ai",
+    kind: "Agentic system · unfinished prototype",
+    blurb:
+      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts. Paused before launch; the code is public.",
+    year: "2025",
+    tags: ["LangGraph", "Multi-agent", "Human-in-the-loop"],
+    image: {
+      src: "/images/projects/ariadne-missions.webp",
+      alt: "Ariadne AI missions list: each job application with its match score and status",
+    },
+    // The demo server is shut down; the code is public.
+    links: [{ label: "Read the code", href: "https://github.com/pinsdev24/career-agent" }],
   },
   {
     slug: "multilingual-speech-representations",
@@ -531,19 +564,6 @@ export const projects: readonly Project[] = [
       },
       { label: "ARIMA journal", href: "https://doi.org/10.46298/arima.13416" },
     ],
-  },
-  {
-    slug: "multitel-rl-xai",
-    title: "Reinforcement learning & explainability",
-    category: "research",
-    kind: "Research internship",
-    blurb:
-      "Reproducible RL experiments with explainability, built with production constraints in mind.",
-    year: "2026",
-    tags: ["TorchRL", "XAI", "Python"],
-    image: null,
-    illustration: "rl",
-    links: [],
   },
   {
     slug: "vente-pro",
@@ -578,26 +598,6 @@ export const projects: readonly Project[] = [
     links: [{ label: "See it live", href: "https://valide-startup.vercel.app" }],
   },
   {
-    slug: "client-segmentation",
-    title: "Client Segmentation",
-    category: "ml",
-    kind: "Applied ML",
-    blurb:
-      "An unsupervised pipeline that turns purchase behaviour into customer segments a human can actually read.",
-    year: "2024",
-    tags: ["Python", "PCA", "K-Means"],
-    image: {
-      src: "/images/clustering_client.png",
-      alt: "Cluster visualisation of e-commerce customer segments",
-    },
-    links: [
-      {
-        label: "Read the code",
-        href: "https://github.com/pinsdev24/client_segmentation",
-      },
-    ],
-  },
-  {
     slug: "favero-btp",
     title: "Favero BTP",
     category: "client",
@@ -617,9 +617,9 @@ export const projects: readonly Project[] = [
 export const selected = {
   kicker: "Selected work",
   title: "Things I have built and shipped.",
-  lede: "An AI product taken from idea to beta, grounded retrieval, and a model taken all the way to production.",
+  lede: "An AI product taken from idea to beta, a food-tech product I founded, and an assistant that cites its sources.",
   /** The curated tier on the home page, in display order (project slugs). Three is the sweet spot. */
-  slugs: ["mobyia", "studenthub", "mlops-fraud-detection"],
+  slugs: ["mobyia", "afrik-delices", "studenthub"],
   seeMore: "All projects",
 } as const;
 

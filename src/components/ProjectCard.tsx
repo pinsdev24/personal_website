@@ -35,13 +35,13 @@ export default function ProjectCard({
             width={1200}
             height={750}
             sizes="(min-width: 1152px) 360px, (min-width: 768px) 31vw, (min-width: 640px) 46vw, 92vw"
-            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[2/1] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             style={project.image.position ? { objectPosition: project.image.position } : undefined}
           />
         </div>
       ) : Art ? (
-        <div className="flex aspect-[16/10] items-center justify-center border-b-[1.5px] border-ink bg-paper-deep p-4">
-          <Art className="h-full max-h-full w-auto" />
+        <div className="relative aspect-[2/1] overflow-hidden border-b-[1.5px] border-ink bg-paper-deep">
+          <Art className="absolute inset-0 m-auto h-[88%] w-auto" />
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-5">

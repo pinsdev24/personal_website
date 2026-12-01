@@ -28,27 +28,28 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
     kind: "Système agentique · prototype inachevé",
     blurb:
       "Une plateforme carrière multi-agents qui transforme une recherche d'emploi en workflow maîtrisé plutôt qu'en suite de prompts sans lien. En pause avant le lancement ; le code est public.",
-    alt: "Capture d'écran de la plateforme carrière Ariadne AI",
+    links: ["Voir le code"],
+    alt: "Liste des missions d'Ariadne AI : chaque candidature avec son score de correspondance et son statut",
   },
   "mlops-fraud-detection": {
     kind: "ML en production",
     blurb:
       "Un modèle de détection d'anomalies sorti du notebook : expériences suivies, inférence conteneurisée, livraison automatisée.",
     links: ["Voir le code"],
-    alt: "Schéma du pipeline MLOps de détection de fraude",
+    alt: "Schéma du pipeline, des transactions aux features, XGBoost, MLflow et un service FastAPI dans Docker, au-dessus d'une distribution de scores avec un seuil de décision",
   },
   "afrik-delices": {
     kind: "Produit fondé et construit",
     blurb: "Un produit culinaire qui fait découvrir des recettes africaines authentiques, sur le web et le mobile.",
     links: ["Voir en ligne"],
-    alt: "Capture d'écran du site Afrik Delices",
+    alt: "Page d'accueil d'Afrik Delices : « Toute l'Afrique. À votre table. » à côté de trois téléphones montrant l'app",
   },
   studenthub: {
     kind: "IA ancrée dans les sources",
     blurb:
       "Un assistant académique qui répond à partir des supports de cours, cite ses sources et transforme les documents en quiz.",
     links: ["Voir en ligne"],
-    alt: "Capture d'écran de l'assistant académique StudentHub",
+    alt: "StudentHub : les PDF d'un cours à gauche et l'assistant qui répond en citant sa source à droite",
   },
   "multilingual-speech-representations": {
     kind: "Recherche de master",
@@ -284,7 +285,7 @@ export const fr: Content = {
     ...en.selected,
     kicker: "Projets choisis",
     title: "Ce que j'ai construit et livré.",
-    lede: "Un produit IA mené de l'idée à la bêta, une recherche qui cite ses sources, et un modèle mené jusqu'à la production.",
+    lede: "Un produit IA mené de l'idée à la bêta, un produit food-tech que j'ai fondé, et un assistant qui cite ses sources.",
     seeMore: "Tous les projets",
   },
   work: {
