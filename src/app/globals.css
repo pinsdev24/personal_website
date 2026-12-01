@@ -335,14 +335,12 @@ body {
   color: var(--color-ink-soft);
 }
 
-
 .cover-spread {
   display: grid;
   align-items: center;
   gap: 2.5rem;
   padding: 1.75rem 0 2.5rem;
 }
-
 
 .cover-title {
   font-size: clamp(2.6rem, 11vw, 4.75rem);
@@ -363,23 +361,6 @@ body {
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 1.6rem;
-}
-.cover-work-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  min-height: 44px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.cover-work-link:hover {
-  color: var(--color-vermilion);
-}
-.cover-work-link > span {
-  transition: transform 0.2s ease;
-}
-.cover-work-link:hover > span {
-  transform: translate(2px, -2px);
 }
 .cover-portrait {
   position: relative;
@@ -414,119 +395,6 @@ body {
   transform: rotate(-3deg);
 }
 
-/* The chapter index stays in reach while the stitch catches up with the reader. */
-.journey-section {
-  overflow-x: clip;
-  background: linear-gradient(90deg, rgb(233 223 199 / 0.35), rgb(248 243 230 / 0.45) 49.7%, rgb(28 24 20 / 0.045) 50%, rgb(248 243 230 / 0.4) 50.3%, rgb(233 223 199 / 0.35));
-}
-.journey-heading {
-  display: grid;
-  gap: 1.5rem;
-  align-items: end;
-}
-.chapter-index {
-  position: sticky;
-  top: 3.3rem;
-  z-index: 40;
-  display: flex;
-  gap: 0;
-  margin: 2.25rem -1.25rem 0;
-  padding: 0 1.25rem;
-  background: var(--color-paper);
-  border-block: 1px solid rgb(28 24 20 / 0.25);
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.chapter-index a {
-  display: flex;
-  flex: 1 0 145px;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.85rem 0.75rem;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-}
-.chapter-index a:hover, .chapter-index a[aria-current] {
-  color: var(--color-vermilion);
-  border-bottom-color: var(--color-vermilion);
-}
-.chapter-index-number {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-  line-height: 1;
-}
-.chapter-index-year {
-  display: block;
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-.chapter-index-title {
-  display: block;
-  font-size: 0.68rem;
-  white-space: nowrap;
-}
-.chapter-index-arrow {
-  display: none;
-}
-.thread-reel {
-  border: 1px solid rgb(28 24 20 / 0.35);
-  min-height: 36px;
-}
-.thread-reel .folio {
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
-}
-.thread-fallback {
-  position: absolute;
-  left: 14px;
-  top: 0;
-  bottom: 10rem;
-  border-left: 2px dotted var(--color-vermilion);
-}
-.thread-stop {
-  scroll-margin-top: 10rem;
-}
-.chapter-eyebrow {
-  margin: 1rem 0 0;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-}
-.chapter-photo {
-  position: relative;
-}
-.chapter-photo::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 8px;
-  right: -5px;
-  height: 45%;
-  border: 1px solid rgb(28 24 20 / 0.22);
-  background: var(--color-card);
-  z-index: -1;
-  transform: rotate(1deg);
-}
-.thread-ending {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 7rem 0 1rem;
-}
-.thread-end-knot {
-  display: block;
-  margin: 0 0 1.5rem;
-  color: var(--color-vermilion);
-  background: var(--color-paper);
-  font-size: 2rem;
-  line-height: 28px;
-}
-.thread-ending > p, .thread-ending > a {
-  background: var(--color-paper);
-}
-
 @media (min-width: 768px) {
   .cover-spread {
     grid-template-columns: 1.6fr 1fr;
@@ -554,125 +422,15 @@ body {
   .cover-intro {
     font-size: 1.18rem;
   }
-  .journey-heading {
-    grid-template-columns: 1.5fr 1fr;
-    gap: 4rem;
-  }
-  .journey-heading-aside {
-    padding-bottom: 0.3rem;
-  }
-  .chapter-index {
-    margin: 2.5rem 0 0;
-    padding: 0;
-  }
-  .chapter-index a {
-    flex-basis: 0;
-    padding: 1rem 0.8rem;
-  }
-  .chapter-index a + a {
-    border-left: 1px solid rgb(28 24 20 / 0.14);
-  }
-  .chapter-index-arrow {
-    display: block;
-    margin-left: auto;
-    font-size: 0.8rem;
-  }
-  .thread-fallback {
-    left: 50%;
-  }
-  .chapter-eyebrow {
-    margin-top: 1.5rem;
-  }
-  .thread-ending {
-    padding-top: 8rem;
-  }
 }
 
 @media (max-width: 767px) {
-  .chapter-index {
-    top: 4.3125rem;
-  }
-  .chapter-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .chapter-eyebrow {
-    margin: 0;
-  }
   .cover-portrait {
     max-width: 21rem;
   }
   .cover-spread {
     gap: 2.75rem;
   }
-  .journey-section {
-    background: rgb(233 223 199 / 0.38);
-  }
-  .thread-ending {
-    align-items: flex-start;
-    text-align: left;
-    padding-left: 2.5rem;
-  }
-  .thread-end-knot {
-    position: relative;
-    margin-left: -2.5rem;
-    width: 28px;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cover-work-link > span {
-    transition: none;
-  }
-  .cover-work-link:hover > span {
-    transform: none;
-  }
-}
-
-/* Thread */
-.thread-card {
-  transition:
-    opacity 0.6s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.js-thread .thread-stop[data-reached="false"] .thread-card {
-  opacity: 0.8;
-  transform: translateY(8px);
-}
-
-.spread-photo {
-  transform: rotate(calc(var(--tilt, 0deg) * -1.6));
-  transition:
-    opacity 0.7s ease,
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.js-thread .thread-stop[data-reached="false"] .spread-photo {
-  opacity: 0.88;
-  transform: translateY(12px) rotate(calc(var(--tilt, 0deg) * -1.6));
-}
-
-.spread-year {
-  font-family: var(--font-display);
-  font-size: clamp(4.8rem, 8vw, 7rem);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  color: var(--color-vermilion);
-}
-
-.slot-inner {
-  transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
-}
-
-.js-thread .thread-stop[data-reached="false"] .slot-inner {
-  clip-path: inset(0);
 }
 
 .slot {
@@ -693,116 +451,103 @@ body {
   box-shadow: 0 1px 2px rgb(28 24 20 / 0.25);
 }
 
-.stop-hole::after {
+/* The thread on /about: compact rows hanging off a vermilion stitch. */
+.journey-list {
+  position: relative;
+  padding-left: 2rem;
+}
+.journey-list::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 999px;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 7px;
+  border-left: 2px dashed var(--color-vermilion);
+}
+.journey-row {
+  position: relative;
+}
+.journey-row + .journey-row {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgb(28 24 20 / 0.15);
+}
+.journey-knot {
+  position: absolute;
+  left: calc(-2rem + 1px);
+  top: 0.55rem;
+  width: 14px;
+  height: 14px;
   border: 2px solid var(--color-vermilion);
-  opacity: 0;
-  pointer-events: none;
+  border-radius: 999px;
+  background: var(--color-paper);
 }
-
-.hole-ring {
-  fill: var(--color-paper);
-  stroke: var(--color-ink);
-  stroke-width: 2;
-  transition:
-    fill 0.4s ease,
-    stroke 0.4s ease;
+.journey-row + .journey-row .journey-knot {
+  top: calc(2.5rem + 0.55rem);
 }
-
-.hole-dot {
-  fill: var(--color-ink);
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
+.journey-row-inner {
+  display: grid;
+  gap: 1rem;
 }
-
-.hole-x {
-  stroke: var(--color-vermilion);
-  stroke-width: 3.2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.55s ease 0.1s;
+.journey-year {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--color-vermilion);
 }
-
-.thread-stop[data-reached="true"] .hole-ring {
-  fill: var(--color-marker);
-  stroke: var(--color-vermilion);
+.journey-lesson {
+  margin-top: 1rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--color-vermilion);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.45;
 }
-
-.thread-stop[data-reached="true"] .hole-dot {
-  opacity: 0;
+.journey-lesson-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
-
-.thread-stop[data-reached="true"] .hole-x {
-  stroke-dashoffset: 0;
+.journey-photo {
+  width: 100%;
+  max-width: 14rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.5rem 0.4rem;
+  background: var(--color-card);
+  border: 1px solid rgb(28 24 20 / 0.25);
+  box-shadow: 0 2px 6px rgb(28 24 20 / 0.08);
 }
-
-.doodle {
-  transform: translateY(calc(var(--p, 0) * var(--depth, 0px)))
-    rotate(calc(var(--p, 0) * var(--spin, 0deg)));
-  opacity: 0.8;
-}
-
-.needle-sway {
-  transform-box: fill-box;
-  transform-origin: 100% 50%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js-thread .thread-stop[data-reached="true"] .stop-hole::after {
-    animation: hole-ripple 1s ease-out;
+@media (min-width: 768px) {
+  .journey-list {
+    padding-left: 2.75rem;
   }
-
-  .needle-sway {
-    animation: needle-sway 1.8s ease-in-out infinite;
+  .journey-knot {
+    left: calc(-2.75rem + 1px);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .thread-card,
-  .spread-photo,
-  .slot-inner,
-  .hole-x,
-  .hole-ring,
-  .hole-dot {
-    transition: none;
+  .journey-row-inner {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 15rem;
+    gap: 2.5rem;
+    align-items: start;
   }
-
-  .js-thread .thread-stop[data-reached="false"] .thread-card {
-    transform: none;
-    opacity: 1;
+  .journey-year {
+    font-size: 3.2rem;
   }
-
-  .js-thread .thread-stop[data-reached="false"] .slot-inner {
-    clip-path: none;
+  .journey-photo {
+    max-width: none;
+    margin-top: 0;
+    transform: rotate(1.2deg);
   }
-
-  .js-thread .thread-stop[data-reached="false"] .spread-photo {
-    opacity: 1;
-    transform: rotate(calc(var(--tilt, 0deg) * -1.6));
-  }
-}
-
-@keyframes hole-ripple {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-@keyframes needle-sway {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
+  .journey-row:nth-child(even) .journey-photo {
+    transform: rotate(-1.2deg);
   }
 }
 

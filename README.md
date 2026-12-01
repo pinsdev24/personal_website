@@ -38,7 +38,7 @@ case study is English only for now and says so on the French site.
 | Route   | What it is                                                                                          |
 | ------- | --------------------------------------------------------------------------------------------------- |
 | `/`     | Recruiter-first home: role, availability and proof on the first screen, three selected projects, experience, skills, research & certifications, contact |
-| `/about` | The longer story: the thread with illustrated journey spreads, the published paper in detail, field notes and the interactive robot arm |
+| `/about` | A short personal intro, the thread (one compact row per chapter with what it taught), the published paper in detail and field notes |
 | `/work` | Every project in one grid with filter pills by type, curated projects first, then a pointer to GitHub |
 | `/mobyia` | Case study of Mobyia: brief, screens, an architecture figure, six engineering decisions, the model evaluation, errata, a dated timeline and what comes next |
 
@@ -66,10 +66,11 @@ figure is an inline SVG in `src/components/case/MobyiaArchitecture.tsx`. Screens
 
 ### Images
 
-Each journey stop has `image: { src, alt, caption, position? } | null`
-(`position` is a CSS `object-position` for photos that get cropped). A stop with
-`image: null` shows no photo; on desktop its year fills the empty side of the
-spread instead. Projects use `image: { src, alt, position? } | null`.
+Each journey stop has `year`, `title`, `tag`, `body`, `lesson` (what the
+chapter taught, shown under "What I took from it") and
+`image: { src, alt, caption, position?, fit? } | null` (`position` is a CSS
+`object-position` for photos that get cropped). A stop with `image: null` shows
+no photo. Projects use `image: { src, alt, position? } | null`.
 Photos live in `public/images/journey/` and `public/images/research/`,
 project screenshots in `public/images/projects/` (WebP, about 1800px wide).
 
@@ -82,39 +83,19 @@ caption the method illustration. Add or remove certifications in
 
 ## The thread (design note)
 
-The metaphor is a **saddle stitch**: the single thread that binds a zine. Each
-journey stop punches a "hole"; as you scroll, a vermilion twisted thread is
-sewn through them by a small needle.
-
-- `src/components/JourneyThread.tsx` measures the hole anchors, builds a cubic
-  Bezier path through them and reveals it with an SVG mask (stroke-dashoffset)
-  driven by a smoothed `requestAnimationFrame` loop that **only runs while the
-  thread is catching up with the scroll**.
-- Details: soft shadow and ply texture on the thread, a needle that follows the
-  path tangent, a cross-stitch knot and ripple when a hole is reached, and
-  parallax doodles driven by one CSS variable. Photos remain visible before
-  the needle reaches them; motion adds a subtle settling effect.
-- A sticky chapter index links to each stop and highlights the chapter nearest
-  the needle. On phones, the index scrolls horizontally to keep it in view.
-  The final stitch leads to a contact invitation.
-- On desktop each stop is a two-page spread across the thread: a large taped
-  photo on one side, a vermilion year and the text on the other, alternating.
-- On narrow screens the thread runs down the left margin and the cards stack.
-- Without JavaScript, or with `prefers-reduced-motion: reduce`, the thread is
-  fully drawn, every card is visible, and no scroll listener is attached.
+`src/components/Journey.tsx` renders the chapters as an ordered list hanging off
+a dashed vermilion stitch, one row per chapter: the year, what happened, a
+"what I took from it" line and a small taped photo. On phones the photo drops
+under the text. No scroll listener; rows fade in with the shared `Reveal`.
 
 ### Illustrations
-
-`src/components/art/ThreadMachine.tsx` is the field notes' interactive study: a
-two-link arm solved with inverse kinematics guides the end of a sewing thread.
-Move the cursor over it, tap it, or focus it and use the arrow keys; Home resets
-it. Touch scrolling is left free. The illustration has no autonomous animation.
 
 `src/components/art/Illustrations.tsx` contains original SVG drawings of a
 robot arm, a control feedback loop with a step response, a LiDAR rover, an RL
 grid world with a reward curve, and a speech-embedding diagram. They animate
-with CSS only (transform, offset-path, stroke-dash) and are static under
-`prefers-reduced-motion`.
+with CSS only (transform, offset-path, stroke-dash). The field-note figures play
+once when they scroll into view and stay on their end state; everything is
+static under `prefers-reduced-motion`.
 
 ## Accessibility
 

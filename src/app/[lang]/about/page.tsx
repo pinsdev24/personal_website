@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import JourneyThread from "@/components/JourneyThread";
+import Journey from "@/components/Journey";
 import Research from "@/components/Research";
 import FieldNotes from "@/components/FieldNotes";
 import { getContent } from "@/data/content";
@@ -31,20 +31,13 @@ export default async function AboutPage({ params }: Props) {
       <header className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:px-8 md:pb-16 md:pt-16">
         <p className="folio">{c.about.kicker}</p>
         <h1 className="display mt-3 text-5xl font-semibold sm:text-6xl">{c.about.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.about.lede}</p>
+        <div className="mt-5 max-w-2xl space-y-4 text-lg text-ink-soft">
+          {c.about.intro.map((para) => (
+            <p key={para.slice(0, 24)}>{para}</p>
+          ))}
+        </div>
       </header>
-      <JourneyThread
-        journey={c.journey}
-        lang={lang}
-        t={{
-          chapters: c.ui.journeyChapters,
-          hint: c.ui.journeyHint,
-          count: c.ui.journeyCount,
-          endKicker: c.ui.journeyEndKicker,
-          endTitle: c.ui.journeyEndTitle,
-          endCta: c.ui.journeyEndCta,
-        }}
-      />
+      <Journey journey={c.journey} />
       <Research c={c} lang={lang} />
       <FieldNotes c={c} lang={lang} />
     </>

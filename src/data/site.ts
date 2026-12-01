@@ -176,21 +176,21 @@ export const skills = {
 } as const;
 
 /**
- * The thread: a saddle-stitch of thread sewn through the pages of this issue.
- * Each stop is a page the needle passes through while the visitor scrolls.
+ * The thread on /about: one row per chapter, newest last. `lesson` is what the
+ * chapter taught you, so the page says something the CV does not.
  */
 export const journey = {
   kicker: "The thread",
-  title: "Different chapters. One continuous thread.",
-  lede: "Founding, shipping, learning, starting again. Follow the thread through the work that has shaped how I build.",
+  title: "Four chapters, one thread.",
+  lede: "What I did, and what each chapter taught me about building with other people.",
+  lessonLabel: "What I took from it",
   stops: [
     {
-      page: "p. 01",
-      chapter: "First beginnings",
       year: "2021",
       title: "Co-founded VALIDE",
-      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
       tag: "Co-founder & CTO",
+      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
+      lesson: "Leading a small team taught me that clear decisions and a shared vocabulary matter more than any clever piece of code.",
       image: {
         src: "/images/journey/valide.jpg",
         alt: "Four members of the VALIDE team around a table, two of them wearing VALIDE t-shirts, smiling at the camera",
@@ -198,25 +198,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 02",
-      chapter: "Learning by shipping",
       year: "2023",
-      title: "Shipped for other people",
-      body: "Full-stack work at Surfyn: web, mobile and backend features, polished on the outside and dependable underneath.",
-      tag: "Full-stack developer",
-      image: {
-        src: "/images/journey/building-for-others.jpg",
-        alt: "Black-and-white photo of a developer wearing a beanie and headphones, seen from behind, working on two laptops under a sloping ceiling",
-        caption: "Heads down, building for other people",
-      },
-    },
-    {
-      page: "p. 03",
-      chapter: "Something of my own",
-      year: "2023",
-      title: "Started Afrik Delices",
-      body: "A food-tech platform for authentic African recipes. I own the product direction and the engineering.",
-      tag: "Founder, product engineer",
+      title: "Shipped for clients, then for my own users",
+      tag: "Surfyn · Afrik Delices",
+      body: "Full-stack work on client products at Surfyn, then Afrik Delices, a recipe platform I founded that now has 8,000+ users.",
+      lesson: "Client work taught me to ship to someone else's standard. My own users taught me that only what works on their phone counts.",
       image: {
         src: "/images/journey/afrik-delices-phones.png",
         alt: "Three phones showing the Afrik Delices app: the meal planner, the home feed with Ndolè Royal, and the Chef Delice assistant",
@@ -224,12 +210,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 04",
-      chapter: "Going deeper",
       year: "2025",
-      title: "Went deep on production AI",
-      body: "Agents with explicit control flow, retrieval that cites its sources, ML systems tracked from experiment to container.",
-      tag: "LangGraph · RAG · MLOps",
+      title: "Built AI you can check",
+      tag: "StudentHub · Ariadne · MLOps",
+      body: "StudentHub answers from course material and cites its sources, Ariadne runs agents with explicit control flow, and the fraud pipeline goes from experiment to container.",
+      lesson: "An AI feature is only as good as what you can verify: sources, steps and metrics beat a clever prompt.",
       image: {
         src: "/images/journey/production-ai-agent-loop.png",
         alt: "Hand-drawn agent loop: a user query goes to the agent, which decides whether it needs a tool such as search, web search, a database or an API, observes the result, and loops until it gives a final answer",
@@ -238,12 +223,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 05",
-      chapter: "New questions",
       year: "2026",
       title: "Research at Multitel",
-      body: "Reinforcement learning and explainability for intelligent systems, with reproducible experiments.",
       tag: "AI engineer intern",
+      body: "Reinforcement learning and explainability for intelligent systems, inside a research team.",
+      lesson: "Reproducible experiments are what let the rest of the team build on your results, so they come first.",
       image: {
         src: "/images/journey/multitel.jpg",
         alt: "Standing in front of the Multitel building, hands in pockets",
@@ -256,13 +240,13 @@ export const journey = {
   kicker: string;
   title: string;
   lede: string;
+  lessonLabel: string;
   stops: ReadonlyArray<{
-    page: string;
-    chapter: string;
     year: string;
     title: string;
-    body: string;
     tag: string;
+    body: string;
+    lesson: string;
     image: ImageSlot | null;
   }>;
 };
@@ -649,10 +633,14 @@ export const credentials = {
 } as const;
 
 /** The /about page: the longer story behind the CV. */
+/** /about: a short personal intro first, then the thread, the research and the field notes. */
 export const about = {
   kicker: "About",
-  title: "The longer story.",
-  lede: "The home page is the short version. Here is the thread behind it: the chapters, the research and the topics I keep coming back to.",
+  title: "Hi, I'm Prestilien.",
+  intro: [
+    "I studied computer science at the University of Yaoundé I, where my master's research on speech for low-resource African languages was published at CRI 2023. Today I live and work in Belgium.",
+    "What drives me is the moment an idea becomes something people actually use. I like owning a problem from end to end, and I do my best work in teams where everyone can see the whole product: clear decisions, honest code reviews and frequent releases.",
+  ],
 } as const;
 
 /** Turns the literal types of `as const` data into plain strings, so a translation can share the shape. */
@@ -684,13 +672,7 @@ export const ui = {
   language: "Language",
   switchTo: "Français",
   switchToShort: "FR",
-  journeyChapters: "Journey chapters",
-  journeyHint: "a few turns along the way ↓",
   all: "All",
-  journeyCount: "chapters, one thread",
-  journeyEndKicker: "The story is still being written",
-  journeyEndTitle: "What comes next?",
-  journeyEndCta: "Let’s build it together",
   keywords: "Keywords",
   thesis: "Master's thesis",
   tags: "Tags",
@@ -730,12 +712,11 @@ export const en = {
 };
 
 type JourneyStop = {
-  page: string;
-  chapter: string;
   year: string;
   title: string;
-  body: string;
   tag: string;
+  body: string;
+  lesson: string;
   image: ImageSlot | null;
 };
 
