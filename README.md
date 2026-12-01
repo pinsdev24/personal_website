@@ -39,14 +39,13 @@ case study is English only for now and says so on the French site.
 | ------- | --------------------------------------------------------------------------------------------------- |
 | `/`     | Recruiter-first home: role, availability and proof on the first screen, three selected projects, experience, skills, research & certifications, contact |
 | `/about` | The longer story: the thread with illustrated journey spreads, the published paper in detail, field notes and the interactive robot arm |
-| `/work` | "The back room": a darker, themed archive of every project, with filter pills and an exit link at both ends |
+| `/work` | Every project in one grid with filter pills by type, curated projects first, then a pointer to GitHub |
 | `/mobyia` | Case study of Mobyia: brief, screens, an architecture figure, six engineering decisions, the model evaluation, errata, a dated timeline and what comes next |
 
 The selected-work section shows three curated projects as cards; it stacks on
 mobile. Set `profile.cv` in the data file to a PDF in `public/cv/` and the
 "Download CV" buttons appear in the hero, header and contact. Which projects appear, and in which order, is `selected.slugs` in the
-data file. The work page follows a three-tier structure: those curated projects, a flat filterable archive one level deeper, and a pointer to the
-full GitHub for everything else. Copy, art and palette are original.
+data file. The work page lists every project with the same cards, curated ones first. Copy, art and palette are original.
 
 ## Editing the content
 
