@@ -28,13 +28,14 @@ by `next/font` at build time, so the first build needs network access.
 
 | Route   | What it is                                                                                          |
 | ------- | --------------------------------------------------------------------------------------------------- |
-| `/`     | Personal field-guide cover with a framed portrait, the thread with illustrated journey spreads and chapter navigation, selected work, field notes (control / robotics / RL and an interactive robot arm), the published paper from the master's research, certifications |
+| `/`     | Recruiter-first home: role, availability and proof on the first screen, three selected projects, experience, skills, research & certifications, contact |
+| `/about` | The longer story: the thread with illustrated journey spreads, the published paper in detail, field notes and the interactive robot arm |
 | `/work` | "The back room": a darker, themed archive of every project, with filter pills and an exit link at both ends |
 | `/mobyia` | Case study of Mobyia: brief, screens, an architecture figure, six engineering decisions, the model evaluation, errata, a dated timeline and what comes next |
 
-The selected-work section keeps a narrow sticky left column (heading, one line,
-filter pills) while the three curated projects scroll on the right; it stacks on
-mobile. Which projects appear, and in which order, is `selected.slugs` in the
+The selected-work section shows three curated projects as cards; it stacks on
+mobile. Set `profile.cv` in the data file to a PDF in `public/cv/` and the
+"Download CV" buttons appear in the hero, header and contact. Which projects appear, and in which order, is `selected.slugs` in the
 data file. The work page follows a three-tier structure: those curated projects, a flat filterable archive one level deeper, and a pointer to the
 full GitHub for everything else. Copy, art and palette are original.
 

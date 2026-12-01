@@ -23,8 +23,15 @@ export type ImageSlot = {
 export const profile = {
   name: "Prestilien Pindoh",
   shortName: "Prestilien",
-  role: "AI/ML & software engineer",
+  role: "AI & software engineer",
   location: "Brussels, Belgium",
+  /** One line a recruiter reads first: what you are open to. */
+  availability: "Open to full-time roles · Brussels or remote",
+  /**
+   * Public path of the CV, e.g. "/cv/prestilien-pindoh-cv.pdf" (file in `public/cv/`).
+   * Leave null until the PDF is ready: every "Download CV" button stays hidden.
+   */
+  cv: null as string | null,
   email: "prestilienpindoh@outlook.com",
   siteUrl: "https://prestilienpindoh.me",
   portrait: {
@@ -39,35 +46,131 @@ export const profile = {
     },
   ],
   seo: {
-    title: "Prestilien Pindoh — AI/ML & software engineer",
+    title: "Prestilien Pindoh — AI & software engineer",
     description:
-      "AI/ML and software engineer in Brussels. Agents, ML systems, products, and published research on speech for low-resource African languages.",
+      "AI and software engineer in Brussels, open to full-time roles. LLM agents, ML systems and the web and mobile apps around them, plus published research on speech for low-resource African languages.",
   },
 } as const;
 
 export const githubArchive = "https://github.com/pinsdev24?tab=repositories";
 
 export const nav = [
-  { label: "Journey", href: "/#journey" },
-  { label: "Research", href: "/#research" },
-  { label: "Work", href: "/work" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Projects", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Research", href: "/#credentials" },
+  { label: "About", href: "/about" },
 ] as const;
 
+/** The header's call to action, always visible (mobile included). */
+export const navContact = { label: "Contact", href: "/#contact" } as const;
+
 export const hero = {
-  /** Headline is split so the middle part can be set in italic + highlighter. */
+  /** The role, set large. `emphasis` is printed in vermilion italic. */
   headline: {
-    before: "I build",
-    emphasis: "useful AI",
-    after: "& products.",
+    emphasis: "AI",
+    after: "& software engineer",
   },
-  intro: "Agents, ML systems and the apps around them, built end to end.",
-  portraitLabel: "The person behind the work",
-  note: "Hi, I'm Prestilien.",
-  cta: [
-    { label: "Follow the thread", href: "/#journey", kind: "solid" },
-    { label: "All work", href: "/work", kind: "ghost" },
+  intro:
+    "I build LLM agents, ML systems and the web and mobile apps around them, from the first prototype to production.",
+  portraitNote: "Hi, I'm Prestilien.",
+  cta: {
+    primary: { label: "See my work", href: "/#work" },
+    secondary: { label: "Contact me", href: "/#contact" },
+    cv: "Download CV",
+  },
+} as const;
+
+/** Short, checkable facts shown right under the hero. */
+export const proofs = [
+  {
+    value: "Published research",
+    label: "Springer · CRI 2023",
+    href: "https://doi.org/10.1007/978-3-031-63110-8_7",
+  },
+  {
+    value: "AWS Certified",
+    label: "Developer · Associate",
+    href: "https://www.credly.com/badges/a20ef315-4458-4d29-9639-112695053779/public_url",
+  },
+  {
+    value: "iOS app, shipped solo",
+    label: "Mobyia · TestFlight beta",
+    href: "/mobyia",
+  },
+  {
+    value: "AI engineer intern",
+    label: "Multitel · 2026",
+    href: "/#experience",
+  },
+] as const;
+
+/** Work history for the home page, newest first. Read like a CV. */
+export const experience = {
+  kicker: "Experience",
+  title: "Where I have worked.",
+  more: { label: "The longer story, with photos", href: "/about" },
+  roles: [
+    {
+      period: "2026",
+      role: "AI engineer intern",
+      org: "Multitel",
+      body: "Reinforcement learning and explainability for intelligent systems, with reproducible experiments.",
+      tags: ["TorchRL", "XAI", "Python"],
+    },
+    {
+      period: "2023 – now",
+      role: "Founder & product engineer",
+      org: "Afrik Delices",
+      href: "https://afrikdelices.com/",
+      body: "A food-tech platform for authentic African recipes, on web and mobile. I own the product direction and the engineering, including the Chef Delice AI assistant.",
+      tags: ["Product", "Mobile", "AI"],
+    },
+    {
+      period: "2023",
+      role: "Full-stack developer",
+      org: "Surfyn",
+      body: "Web, mobile and backend features for client products, polished on the outside and dependable underneath.",
+      tags: ["Web", "Mobile", "Backend"],
+    },
+    {
+      period: "2021 – 2025",
+      role: "Co-founder & CTO",
+      org: "VALIDE",
+      href: "https://valide-startup.vercel.app",
+      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
+      tags: ["Full-stack", "AI", "Education"],
+    },
+  ],
+  education: {
+    period: "2022 – 2023",
+    role: "Master's research in computer science",
+    org: "Université de Yaoundé I",
+    body: "Self-supervised, multilingual speech representations for low-resource African languages. Published at CRI 2023 (Springer).",
+  },
+} as const;
+
+/** Skills, grouped the way a job description groups them. */
+export const skills = {
+  kicker: "Skills",
+  title: "What I work with.",
+  groups: [
+    {
+      name: "AI & LLM",
+      items: ["LangGraph", "Multi-agent systems", "RAG with citations", "LLM pipelines", "Human-in-the-loop"],
+    },
+    {
+      name: "ML & research",
+      items: ["Python", "TorchRL", "XGBoost", "MLflow", "Self-supervised learning", "Speech", "Explainability (XAI)"],
+    },
+    {
+      name: "Backend & cloud",
+      items: ["FastAPI", "PostgreSQL", "Docker", "CI/CD", "AWS", "Google Cloud", "Terraform"],
+    },
+    {
+      name: "Apps & product",
+      items: ["SwiftUI", "Next.js", "Tailwind CSS", "Mobile apps", "Product direction"],
+    },
   ],
 } as const;
 
@@ -342,21 +445,17 @@ export const projects: readonly Project[] = [
     slug: "ariadne-ai",
     title: "Ariadne AI",
     category: "ai",
-    kind: "Agentic system",
+    kind: "Agentic system · unfinished prototype",
     blurb:
-      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts.",
+      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts. Paused before launch; the code is public.",
     year: "2025",
     tags: ["LangGraph", "Multi-agent", "Human-in-the-loop"],
     image: {
       src: "/images/projects/ariadne.webp",
       alt: "Screenshot of the Ariadne AI career platform",
     },
-    links: [
-      {
-        label: "See it live",
-        href: "https://career-agent-production-be19.up.railway.app",
-      },
-    ],
+    // The demo server is shut down. Add the public repository here once its URL is known.
+    links: [],
   },
   {
     slug: "mlops-fraud-detection",
@@ -516,13 +615,11 @@ export const projects: readonly Project[] = [
 
 export const selected = {
   kicker: "Selected work",
-  titleStart: "A few things,",
-  titleEmphasis: "chosen on purpose.",
-  lede: "Agents, ML and products, built end to end.",
-  filterLabel: "Show me",
-  /** The curated tier on the home page, in display order (project slugs). */
-  slugs: ["mobyia", "afrik-delices", "ariadne-ai", "studenthub"],
-  seeMore: "Interested? There is more — open the archive",
+  title: "Things I have built and shipped.",
+  lede: "An AI product shipped alone, grounded retrieval, and a model taken all the way to production.",
+  /** The curated tier on the home page, in display order (project slugs). Three is the sweet spot. */
+  slugs: ["mobyia", "studenthub", "mlops-fraud-detection"],
+  seeMore: "All projects",
 } as const;
 
 /**
@@ -549,7 +646,26 @@ export const work = {
 } as const;
 
 export const contact = {
-  kicker: "Colophon",
-  title: "Who made this? Oh, hi.",
-  body: "I'm an AI/ML and software engineer in Brussels. I love building useful AI and the products around it, from agents and ML pipelines to web and mobile apps. If you're working on something like that, write to me.",
+  kicker: "Contact",
+  title: "Let's work together.",
+  body: "I'm looking for a full-time role where AI meets product: agents, ML systems and the apps around them. Based in Brussels, open to hybrid or remote. Email is the fastest way to reach me.",
+} as const;
+
+/** Home-page summary of the research and certifications. The full story lives on /about. */
+export const credentials = {
+  kicker: "Research & certifications",
+  title: "Checked by other people.",
+  paperLabel: "Published paper",
+  paperSummary:
+    "Self-supervised, multilingual speech representations for languages with almost no transcripts: one encoder trained on raw audio from three African languages, so each one helps the others.",
+  paperMore: { label: "How the method works", href: "/about#research" },
+  certsLabel: "Certifications",
+  verify: "Verify",
+} as const;
+
+/** The /about page: the longer story behind the CV. */
+export const about = {
+  kicker: "About",
+  title: "The longer story.",
+  lede: "The home page is the short version. Here is the thread behind it: the chapters, the research and the topics I keep coming back to.",
 } as const;

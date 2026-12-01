@@ -1,19 +1,17 @@
 import Hero from "@/components/Hero";
-import JourneyThread from "@/components/JourneyThread";
-import FieldNotes from "@/components/FieldNotes";
-import Research from "@/components/Research";
-import Certifications from "@/components/Certifications";
 import SelectedWork from "@/components/SelectedWork";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
+import Credentials from "@/components/Credentials";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <JourneyThread />
       <SelectedWork />
-      <FieldNotes />
-      <Research />
-      <Certifications />
+      <Experience />
+      <Skills />
+      <Credentials />
     </>
   );
 }

@@ -282,7 +282,7 @@ export default function JourneyThread() {
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
         <header className="journey-heading">
           <div>
-            <p className="folio"><span className="text-vermilion">01 /</span> {journey.kicker}</p>
+            <p className="folio">{journey.kicker}</p>
             <h2
               id="journey-title"
               className="display mt-4 max-w-2xl text-4xl font-semibold sm:text-5xl md:text-6xl"

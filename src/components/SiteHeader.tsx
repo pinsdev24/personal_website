@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, profile } from "@/data/site";
+import { nav, navContact, profile } from "@/data/site";
 
-const SPY_IDS = ["journey", "selected", "field-notes", "research", "certifications", "contact"];
+const SPY_IDS = ["work", "experience", "skills", "credentials", "contact"];
 
 const NAV_SPY = new Set(nav.map((n) => hashOf(n.href)).filter(Boolean) as string[]);
 
@@ -78,7 +78,7 @@ export default function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[0.95rem] font-medium">
+          <ul className="flex items-center gap-7 text-[0.95rem] font-medium">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -90,29 +90,50 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
+            {profile.cv && (
+              <li>
+                <a href={profile.cv} download className="nav-link px-0.5">
+                  CV <span aria-hidden="true">↓</span>
+                </a>
+              </li>
+            )}
+            <li>
+              <Link href={navContact.href} className="btn btn-solid !min-h-0 !px-4 !py-1.5 !text-sm">
+                {navContact.label}
+              </Link>
+            </li>
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span aria-hidden="true" className="relative block h-3.5 w-6">
-            <span
-              className={`absolute left-0 h-[2px] w-6 bg-ink transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
-            />
-            <span
-              className={`absolute left-0 top-1.5 h-[2px] w-6 bg-ink transition-opacity ${open ? "opacity-0" : "opacity-100"}`}
-            />
-            <span
-              className={`absolute left-0 h-[2px] w-6 bg-ink transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href={navContact.href}
+            className="btn btn-solid !min-h-0 !px-4 !py-1.5 !text-sm"
+            onClick={() => setOpen(false)}
+          >
+            {navContact.label}
+          </Link>
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true" className="relative block h-3.5 w-6">
+              <span
+                className={`absolute left-0 h-[2px] w-6 bg-ink transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
+              />
+              <span
+                className={`absolute left-0 top-1.5 h-[2px] w-6 bg-ink transition-opacity ${open ? "opacity-0" : "opacity-100"}`}
+              />
+              <span
+                className={`absolute left-0 h-[2px] w-6 bg-ink transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       <nav
@@ -134,6 +155,13 @@ export default function SiteHeader() {
               </Link>
             </li>
           ))}
+          {profile.cv && (
+            <li className="border-t border-ink/15">
+              <a href={profile.cv} download className="block py-3 font-display text-2xl">
+                Download CV <span aria-hidden="true">↓</span>
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

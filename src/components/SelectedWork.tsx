@@ -1,67 +1,59 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
-import {
-  categories,
-  projects,
-  selected,
-  type CategoryId,
-  type Project,
-} from "@/data/site";
+import { projects, selected, type Project } from "@/data/site";
 import ProjectLink, { linkArrow } from "./ProjectLink";
 import Reveal from "./Reveal";
 
-function Entry({ project, number }: { project: Project; number: number }) {
-  const label = categories.find((c) => c.id === project.category)?.label;
-  const link = project.links[0];
+function Card({ project, delay }: { project: Project; delay: number }) {
+  const [main, ...rest] = project.links;
   return (
-    <Reveal as="article" className="group">
-      <div className="relative">
-        {project.image && (
-          <div className="page-card overflow-hidden">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1800}
-              height={900}
-              sizes="(min-width: 1152px) 740px, (min-width: 768px) 62vw, 92vw"
-              className="aspect-[2/1] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-          </div>
-        )}
-        {link && (
-          <ProjectLink
-            href={link.href}
-            srContext={project.title}
-            className="btn btn-solid absolute bottom-3 right-3 !min-h-0 !px-4 !py-1.5 !text-sm"
-          >
-            {link.label} <span aria-hidden="true">{linkArrow(link.href)}</span>
-          </ProjectLink>
-        )}
-      </div>
-
-      <div className="mt-5 flex items-start justify-between gap-6">
-        <div className="min-w-0">
-          <p className="folio">
-            <span className="text-vermilion">{String(number).padStart(2, "0")}</span>
-            {" / "}
-            {label} · {project.kind}
-          </p>
-          <h3 className="display mt-2 text-3xl font-semibold md:text-4xl">
-            {project.title}
-          </h3>
-          <p className="mt-2 max-w-xl text-lg text-ink-soft">{project.blurb}</p>
+    <Reveal as="article" delay={delay} className="group page-card flex h-full flex-col">
+      {project.image && (
+        <div className="overflow-hidden border-b-[1.5px] border-ink">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            width={1200}
+            height={750}
+            sizes="(min-width: 1152px) 360px, (min-width: 768px) 31vw, 92vw"
+            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            style={project.image.position ? { objectPosition: project.image.position } : undefined}
+          />
         </div>
-        {link && (
-          <ProjectLink
-            href={link.href}
-            hidden
-            className="mt-1 hidden h-11 w-11 shrink-0 items-center justify-center border-[1.5px] border-ink text-xl transition-colors hover:bg-ink hover:text-paper sm:flex"
-          >
-            {linkArrow(link.href)}
-          </ProjectLink>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="folio">
+          {project.kind} · {project.year}
+        </p>
+        <h3 className="display mt-2 text-2xl font-semibold">{project.title}</h3>
+        <p className="mt-2 text-[0.97rem] text-ink-soft">{project.blurb}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+          {project.tags.slice(0, 4).map((t) => (
+            <li key={t} className="rounded-full border border-ink/40 px-2.5 py-0.5 text-xs font-semibold">
+              {t}
+            </li>
+          ))}
+        </ul>
+        {main && (
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
+            <ProjectLink
+              href={main.href}
+              srContext={project.title}
+              className="btn btn-solid !min-h-0 !px-4 !py-1.5 !text-sm"
+            >
+              {main.label} <span aria-hidden="true">{linkArrow(main.href)}</span>
+            </ProjectLink>
+            {rest.map((l) => (
+              <ProjectLink
+                key={l.href}
+                href={l.href}
+                srContext={project.title}
+                className="story-link text-sm font-semibold"
+              >
+                {l.label} <span aria-hidden="true">{linkArrow(l.href)}</span>
+              </ProjectLink>
+            ))}
+          </div>
         )}
       </div>
     </Reveal>
@@ -69,91 +61,33 @@ function Entry({ project, number }: { project: Project; number: number }) {
 }
 
 export default function SelectedWork() {
-  const [active, setActive] = useState<CategoryId | "all">("all");
-  const statusId = useId();
-
-  const picks = useMemo(
-    () =>
-      selected.slugs
-        .map((slug) => projects.find((p) => p.slug === slug))
-        .filter((p): p is Project => Boolean(p)),
-    [],
-  );
-  const pills = useMemo(
-    () => [
-      { id: "all" as const, label: "All" },
-      ...categories.filter((c) => picks.some((p) => p.category === c.id)),
-    ],
-    [picks],
-  );
-  const visible = active === "all" ? picks : picks.filter((p) => p.category === active);
+  const picks = selected.slugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p));
 
   return (
     <section
-      id="selected"
-      aria-labelledby="selected-title"
-      className="mx-auto max-w-6xl px-5 pt-20 md:px-8 md:pt-28"
+      id="work"
+      aria-labelledby="work-title"
+      className="mx-auto max-w-6xl px-5 pt-20 md:px-8 md:pt-24"
     >
-      <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-4">
-          <div className="md:sticky md:top-[3.4rem] md:flex md:h-[calc(100svh-3.4rem)] md:flex-col md:justify-center">
-            <p className="folio">
-              {selected.kicker}
-            </p>
-            <h2
-              id="selected-title"
-              className="display mt-3 text-4xl font-semibold leading-[1.05] sm:text-5xl"
-            >
-              {selected.titleStart}{" "}
-              <em className="font-medium">{selected.titleEmphasis}</em>
-            </h2>
-            <p className="mt-4 text-base text-ink-soft">{selected.lede}</p>
-
-            <div className="mt-7">
-              <p className="folio" id={`${statusId}-label`}>
-                {selected.filterLabel}
-              </p>
-              <div
-                role="group"
-                aria-labelledby={`${statusId}-label`}
-                className="mt-2 flex flex-wrap gap-2"
-              >
-                {pills.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className="pill"
-                    aria-pressed={active === p.id}
-                    aria-describedby={statusId}
-                    onClick={() => setActive(p.id)}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-              <p id={statusId} role="status" className="sr-only">
-                {visible.length} {visible.length === 1 ? "project" : "projects"} shown
-              </p>
-            </div>
-
-            <p className="mt-8 hidden md:block">
-              <Link href="/work" className="story-link text-[0.95rem] font-semibold">
-                {selected.seeMore} <span aria-hidden="true">→</span>
-              </Link>
-            </p>
-          </div>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div className="max-w-2xl">
+          <p className="folio">{selected.kicker}</p>
+          <h2 id="work-title" className="display mt-3 text-4xl font-semibold sm:text-5xl">
+            {selected.title}
+          </h2>
+          <p className="mt-3 text-lg text-ink-soft">{selected.lede}</p>
         </div>
+        <Link href="/work" className="story-link font-semibold">
+          {selected.seeMore} <span aria-hidden="true">→</span>
+        </Link>
+      </div>
 
-        <div className="flex flex-col gap-14 md:col-span-8 md:gap-20 md:pb-10">
-          {visible.map((p, i) => (
-            <Entry key={p.slug} project={p} number={i + 1} />
-          ))}
-          <p className="md:hidden">
-            <Link href="/work" className="btn btn-solid">
-              {selected.seeMore} <span aria-hidden="true">→</span>
-            </Link>
-          </p>
-        </div>
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {picks.map((p, i) => (
+          <Card key={p.slug} project={p} delay={i * 80} />
+        ))}
       </div>
     </section>
   );
