@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { research } from "@/data/site";
+import type { Content } from "@/data/content";
+import type { Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 import { SpeechEmbedding } from "./art/Illustrations";
 
-export default function Research() {
+export default function Research({ c }: { c: Content; lang: Locale }) {
+  const { research, ui } = c;
   const { method, photo } = research;
   return (
     <section
@@ -29,7 +31,7 @@ export default function Research() {
 
               <p className="mt-6 max-w-xl text-lg text-ink-soft">{research.lede}</p>
 
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Keywords">
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.keywords}>
                 {research.keywords.map((k) => (
                   <li
                     key={k}
@@ -50,7 +52,7 @@ export default function Research() {
                       className={`btn ${i === 0 ? "btn-solid" : "btn-ghost"}`}
                     >
                       {l.label} <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      <span className="sr-only"> {ui.opensInNewTab}</span>
                     </a>
                   </li>
                 ))}
@@ -82,7 +84,7 @@ export default function Research() {
                   </div>
                 ))}
                 <div className="py-2.5">
-                  <dt className="folio">Master&apos;s thesis</dt>
+                  <dt className="folio">{ui.thesis}</dt>
                   <dd lang="fr" className="mt-1 text-[0.97rem] italic">
                     «&nbsp;{research.thesisTitle}&nbsp;»
                   </dd>

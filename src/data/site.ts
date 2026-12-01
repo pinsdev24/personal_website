@@ -23,8 +23,15 @@ export type ImageSlot = {
 export const profile = {
   name: "Prestilien Pindoh",
   shortName: "Prestilien",
-  role: "AI/ML & software engineer",
-  location: "Brussels, Belgium",
+  role: "AI & software engineer",
+  location: "Belgium",
+  /** One line a recruiter reads first: what you are open to. */
+  availability: "Open to full-time roles · Based in Belgium",
+  /**
+   * Public path of the CV, e.g. "/cv/prestilien-pindoh-cv.pdf" (file in `public/cv/`).
+   * Leave null until the PDF is ready: every "Download CV" button stays hidden.
+   */
+  cv: null as string | null,
   email: "prestilienpindoh@outlook.com",
   siteUrl: "https://prestilienpindoh.me",
   portrait: {
@@ -39,54 +46,151 @@ export const profile = {
     },
   ],
   seo: {
-    title: "Prestilien Pindoh — AI/ML & software engineer",
+    title: "Prestilien Pindoh — AI & software engineer",
     description:
-      "AI/ML and software engineer in Brussels. Agents, ML systems, products, and published research on speech for low-resource African languages.",
+      "AI and software engineer based in Belgium, open to full-time roles. LLM agents, ML systems and the web and mobile apps around them, plus published research on speech for low-resource African languages.",
   },
 } as const;
 
 export const githubArchive = "https://github.com/pinsdev24?tab=repositories";
 
 export const nav = [
-  { label: "Journey", href: "/#journey" },
-  { label: "Research", href: "/#research" },
-  { label: "Work", href: "/work" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Projects", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Research", href: "/#credentials" },
+  { label: "About", href: "/about" },
 ] as const;
 
+/** The header's call to action, always visible (mobile included). */
+export const navContact = { label: "Contact", href: "/#contact" } as const;
+
 export const hero = {
-  /** Headline is split so the middle part can be set in italic + highlighter. */
+  /** The role, set large: `before` + `emphasis` (vermilion italic) + `after`. */
   headline: {
-    before: "I build",
-    emphasis: "useful AI",
-    after: "& products.",
+    before: "",
+    emphasis: "AI",
+    after: "& software engineer",
   },
-  intro: "Agents, ML systems and the apps around them, built end to end.",
-  portraitLabel: "The person behind the work",
-  note: "Hi, I'm Prestilien.",
-  cta: [
-    { label: "Follow the thread", href: "/#journey", kind: "solid" },
-    { label: "All work", href: "/work", kind: "ghost" },
+  intro:
+    "I build LLM agents, ML systems and the web and mobile apps around them, from the first prototype to production.",
+  portraitNote: "Hi, I'm Prestilien.",
+  cta: {
+    primary: { label: "See my work", href: "/#work" },
+    secondary: { label: "Contact me", href: "/#contact" },
+    cv: "Download CV",
+  },
+} as const;
+
+/** Short, checkable facts shown right under the hero. */
+export const proofs = [
+  {
+    value: "Published research",
+    label: "Springer · CRI 2023",
+    href: "https://doi.org/10.1007/978-3-031-63110-8_7",
+  },
+  {
+    value: "AWS Certified",
+    label: "Developer · Associate",
+    href: "https://www.credly.com/badges/a20ef315-4458-4d29-9639-112695053779/public_url",
+  },
+  {
+    value: "iOS app, built end to end",
+    label: "Mobyia · TestFlight beta",
+    href: "/mobyia",
+  },
+  {
+    value: "8,000+ users",
+    label: "Afrik Delices · ~50 daily active",
+    href: "https://afrikdelices.com/",
+  },
+] as const;
+
+/** Work history for the home page, newest first. Read like a CV. */
+export const experience = {
+  kicker: "Experience",
+  title: "Where I have worked.",
+  more: { label: "The longer story, with photos", href: "/about" },
+  roles: [
+    {
+      period: "2026",
+      role: "AI engineer intern",
+      org: "Multitel",
+      body: "Reinforcement learning and explainability for intelligent systems, with reproducible experiments.",
+      tags: ["TorchRL", "XAI", "Python"],
+    },
+    {
+      period: "2023 – now",
+      role: "Founder & product engineer",
+      org: "Afrik Delices",
+      href: "https://afrikdelices.com/",
+      body: "A food-tech platform for authentic African recipes, on web and mobile, used by 8,000+ people (about 50 daily active). I own the product direction and the engineering, including the Chef Delice AI assistant.",
+      tags: ["Product", "Mobile", "AI"],
+    },
+    {
+      period: "2023",
+      role: "Full-stack developer",
+      org: "Surfyn",
+      body: "Web, mobile and backend features for client products, polished on the outside and dependable underneath.",
+      tags: ["Web", "Mobile", "Backend"],
+    },
+    {
+      period: "2021 – 2025",
+      role: "Co-founder & CTO",
+      org: "VALIDE",
+      href: "https://valide-startup.vercel.app",
+      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
+      tags: ["Full-stack", "AI", "Education"],
+    },
+  ],
+  education: {
+    period: "2022 – 2023",
+    role: "Master's research in computer science",
+    org: "Université de Yaoundé I",
+    body: "Self-supervised, multilingual speech representations for low-resource African languages. Published at CRI 2023 (Springer).",
+  },
+} as const;
+
+/** Skills, grouped the way a job description groups them. */
+export const skills = {
+  kicker: "Skills",
+  title: "What I work with.",
+  groups: [
+    {
+      name: "AI & LLM",
+      items: ["LangGraph", "Multi-agent systems", "RAG with citations", "LLM pipelines", "Human-in-the-loop"],
+    },
+    {
+      name: "ML & research",
+      items: ["Python", "TorchRL", "XGBoost", "MLflow", "Self-supervised learning", "Speech", "Explainability (XAI)"],
+    },
+    {
+      name: "Backend & cloud",
+      items: ["FastAPI", "PostgreSQL", "Docker", "CI/CD", "AWS", "Google Cloud", "Terraform"],
+    },
+    {
+      name: "Apps & product",
+      items: ["SwiftUI", "Flutter", "Next.js", "Tailwind CSS", "Mobile apps", "Product direction"],
+    },
   ],
 } as const;
 
 /**
- * The thread: a saddle-stitch of thread sewn through the pages of this issue.
- * Each stop is a page the needle passes through while the visitor scrolls.
+ * The thread on /about: one row per chapter, newest last. `lesson` is what the
+ * chapter taught you, so the page says something the CV does not.
  */
 export const journey = {
   kicker: "The thread",
-  title: "Different chapters. One continuous thread.",
-  lede: "Founding, shipping, learning, starting again. Follow the thread through the work that has shaped how I build.",
+  title: "Four chapters, one thread.",
+  lede: "What I did, and what each chapter taught me about building with other people.",
+  lessonLabel: "What I took from it",
   stops: [
     {
-      page: "p. 01",
-      chapter: "First beginnings",
       year: "2021",
       title: "Co-founded VALIDE",
-      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
       tag: "Co-founder & CTO",
+      body: "Set the technical direction of an education product, from the first architecture sketches to AI-assisted learning.",
+      lesson: "Leading a small team taught me that clear decisions and a shared vocabulary matter more than any clever piece of code.",
       image: {
         src: "/images/journey/valide.jpg",
         alt: "Four members of the VALIDE team around a table, two of them wearing VALIDE t-shirts, smiling at the camera",
@@ -94,25 +198,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 02",
-      chapter: "Learning by shipping",
       year: "2023",
-      title: "Shipped for other people",
-      body: "Full-stack work at Surfyn: web, mobile and backend features, polished on the outside and dependable underneath.",
-      tag: "Full-stack developer",
-      image: {
-        src: "/images/journey/building-for-others.jpg",
-        alt: "Black-and-white photo of a developer wearing a beanie and headphones, seen from behind, working on two laptops under a sloping ceiling",
-        caption: "Heads down, building for other people",
-      },
-    },
-    {
-      page: "p. 03",
-      chapter: "Something of my own",
-      year: "2023",
-      title: "Started Afrik Delices",
-      body: "A food-tech platform for authentic African recipes. I own the product direction and the engineering.",
-      tag: "Founder, product engineer",
+      title: "Shipped for clients, then for my own users",
+      tag: "Surfyn · Afrik Delices",
+      body: "Full-stack work on client products at Surfyn, then Afrik Delices, a recipe platform I founded that now has 8,000+ users.",
+      lesson: "Client work taught me to ship to someone else's standard. My own users taught me that only what works on their phone counts.",
       image: {
         src: "/images/journey/afrik-delices-phones.png",
         alt: "Three phones showing the Afrik Delices app: the meal planner, the home feed with Ndolè Royal, and the Chef Delice assistant",
@@ -120,12 +210,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 04",
-      chapter: "Going deeper",
       year: "2025",
-      title: "Went deep on production AI",
-      body: "Agents with explicit control flow, retrieval that cites its sources, ML systems tracked from experiment to container.",
-      tag: "LangGraph · RAG · MLOps",
+      title: "Built AI you can check",
+      tag: "StudentHub · Ariadne · MLOps",
+      body: "StudentHub answers from course material and cites its sources, Ariadne runs agents with explicit control flow, and the fraud pipeline goes from experiment to container.",
+      lesson: "An AI feature is only as good as what you can verify: sources, steps and metrics beat a clever prompt.",
       image: {
         src: "/images/journey/production-ai-agent-loop.png",
         alt: "Hand-drawn agent loop: a user query goes to the agent, which decides whether it needs a tool such as search, web search, a database or an API, observes the result, and loops until it gives a final answer",
@@ -134,12 +223,11 @@ export const journey = {
       },
     },
     {
-      page: "p. 05",
-      chapter: "New questions",
       year: "2026",
       title: "Research at Multitel",
-      body: "Reinforcement learning and explainability for intelligent systems, with reproducible experiments.",
       tag: "AI engineer intern",
+      body: "Reinforcement learning and explainability for intelligent systems, inside a research team.",
+      lesson: "Reproducible experiments are what let the rest of the team build on your results, so they come first.",
       image: {
         src: "/images/journey/multitel.jpg",
         alt: "Standing in front of the Multitel building, hands in pockets",
@@ -152,13 +240,13 @@ export const journey = {
   kicker: string;
   title: string;
   lede: string;
+  lessonLabel: string;
   stops: ReadonlyArray<{
-    page: string;
-    chapter: string;
     year: string;
     title: string;
-    body: string;
     tag: string;
+    body: string;
+    lesson: string;
     image: ImageSlot | null;
   }>;
 };
@@ -167,13 +255,6 @@ export const journey = {
 export const fieldNotes = {
   kicker: "Field notes",
   title: "Three things I cannot stop thinking about.",
-  experiment: {
-    kicker: "Interactive study",
-    title: "A little curiosity, in motion.",
-    body: "Move the needle and watch the arm find its way. A small sketch of how geometry turns intention into movement.",
-    instruction: "Move your cursor or tap the sketch. With a keyboard, focus the arm and use the arrow keys; Home resets it.",
-    note: "Go on, pull the thread.",
-  },
   figures: [
     {
       id: "control",
@@ -326,7 +407,7 @@ export const projects: readonly Project[] = [
     category: "ai",
     kind: "Case study · iOS app & cloud backend",
     blurb:
-      "Belgian public transport in one sentence: an LLM pipeline, a national trip planner across four operators and real-time trip following, shipped alone to a TestFlight beta.",
+      "Belgian public transport in one sentence: an LLM pipeline, a national trip planner across four operators and real-time trip following, owned end to end up to a TestFlight beta.",
     year: "2026",
     tags: ["SwiftUI", "LLM pipeline", "OpenTripPlanner", "GTFS-RT", "Google Cloud", "Terraform"],
     image: {
@@ -339,57 +420,17 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "ariadne-ai",
-    title: "Ariadne AI",
-    category: "ai",
-    kind: "Agentic system",
-    blurb:
-      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts.",
-    year: "2025",
-    tags: ["LangGraph", "Multi-agent", "Human-in-the-loop"],
-    image: {
-      src: "/images/projects/ariadne.webp",
-      alt: "Screenshot of the Ariadne AI career platform",
-    },
-    links: [
-      {
-        label: "See it live",
-        href: "https://career-agent-production-be19.up.railway.app",
-      },
-    ],
-  },
-  {
-    slug: "mlops-fraud-detection",
-    title: "MLOps Fraud Detection",
-    category: "ml",
-    kind: "Production ML",
-    blurb:
-      "An anomaly model taken beyond the notebook: tracked experiments, containerised inference, automated delivery.",
-    year: "2025",
-    tags: ["XGBoost", "FastAPI", "Docker", "CI/CD"],
-    image: {
-      src: "/images/fraud_detection.png",
-      alt: "Diagram of the MLOps fraud detection pipeline",
-    },
-    links: [
-      {
-        label: "Read the code",
-        href: "https://github.com/pinsdev24/mlops-fraud-detection",
-      },
-    ],
-  },
-  {
     slug: "afrik-delices",
     title: "Afrik Delices",
     category: "product",
     kind: "Founder-built product",
     blurb:
-      "A culinary product connecting people with authentic African recipes across web and mobile.",
+      "A culinary product connecting people with authentic African recipes across web and mobile. 8,000+ users, about 50 active every day.",
     year: "2023 →",
     tags: ["Product", "Mobile", "AI"],
     image: {
-      src: "/images/afrikdelices.png",
-      alt: "Screenshot of the Afrik Delices website",
+      src: "/images/projects/afrik-delices-hero.webp",
+      alt: "Afrik Delices home page: \"Toute l'Afrique. À votre table.\" beside three phones showing the app",
     },
     links: [{ label: "See it live", href: "https://afrikdelices.com/" }],
   },
@@ -403,12 +444,81 @@ export const projects: readonly Project[] = [
     year: "2025",
     tags: ["RAG", "PDF processing", "Citations"],
     image: {
-      src: "/images/projects/studenthub.webp",
-      alt: "Screenshot of the StudentHub academic assistant",
+      src: "/images/projects/studenthub-chat.webp",
+      alt: "StudentHub: a course's PDFs on the left and the assistant answering with a cited source on the right",
     },
     links: [
       { label: "See it live", href: "https://studenthub-frontend.vercel.app/" },
     ],
+  },
+  {
+    slug: "mlops-fraud-detection",
+    title: "MLOps Fraud Detection",
+    category: "ml",
+    kind: "Production ML",
+    blurb:
+      "An anomaly model taken beyond the notebook: tracked experiments, containerised inference, automated delivery.",
+    year: "2025",
+    tags: ["XGBoost", "FastAPI", "Docker", "CI/CD"],
+    image: {
+      src: "/images/projects/fraud-detection.webp",
+      alt: "Diagram of the pipeline, from transactions to features, XGBoost, MLflow and a FastAPI service in Docker, above a score distribution with a decision threshold",
+    },
+    links: [
+      {
+        label: "Read the code",
+        href: "https://github.com/pinsdev24/mlops-fraud-detection",
+      },
+    ],
+  },
+  {
+    slug: "multitel-rl-xai",
+    title: "Reinforcement learning & explainability",
+    category: "research",
+    kind: "Research internship",
+    blurb:
+      "Reproducible RL experiments with explainability, built with production constraints in mind.",
+    year: "2026",
+    tags: ["TorchRL", "XAI", "Python"],
+    image: null,
+    illustration: "rl",
+    links: [],
+  },
+  {
+    slug: "client-segmentation",
+    title: "Client Segmentation",
+    category: "ml",
+    kind: "Applied ML",
+    blurb:
+      "An unsupervised pipeline that turns purchase behaviour into customer segments a human can actually read.",
+    year: "2024",
+    tags: ["Python", "PCA", "K-Means"],
+    image: {
+      src: "/images/clustering_client.png",
+      alt: "Cluster visualisation of e-commerce customer segments",
+    },
+    links: [
+      {
+        label: "Read the code",
+        href: "https://github.com/pinsdev24/client_segmentation",
+      },
+    ],
+  },
+  {
+    slug: "ariadne-ai",
+    title: "Ariadne AI",
+    category: "ai",
+    kind: "Agentic system · unfinished prototype",
+    blurb:
+      "A multi-agent career platform that turns a job search into a controlled workflow instead of a string of disconnected prompts. Paused before launch; the code is public.",
+    year: "2025",
+    tags: ["LangGraph", "Multi-agent", "Human-in-the-loop"],
+    image: {
+      src: "/images/projects/ariadne-missions.webp",
+      alt: "Ariadne AI missions list: each job application with its match score and status",
+    },
+    // The demo server is shut down; the code is public.
+    links: [{ label: "Read the code", href: "https://github.com/pinsdev24/career-agent" }],
   },
   {
     slug: "multilingual-speech-representations",
@@ -431,19 +541,6 @@ export const projects: readonly Project[] = [
       },
       { label: "ARIMA journal", href: "https://doi.org/10.46298/arima.13416" },
     ],
-  },
-  {
-    slug: "multitel-rl-xai",
-    title: "Reinforcement learning & explainability",
-    category: "research",
-    kind: "Research internship",
-    blurb:
-      "Reproducible RL experiments with explainability, built with production constraints in mind.",
-    year: "2026",
-    tags: ["TorchRL", "XAI", "Python"],
-    image: null,
-    illustration: "rl",
-    links: [],
   },
   {
     slug: "vente-pro",
@@ -478,26 +575,6 @@ export const projects: readonly Project[] = [
     links: [{ label: "See it live", href: "https://valide-startup.vercel.app" }],
   },
   {
-    slug: "client-segmentation",
-    title: "Client Segmentation",
-    category: "ml",
-    kind: "Applied ML",
-    blurb:
-      "An unsupervised pipeline that turns purchase behaviour into customer segments a human can actually read.",
-    year: "2024",
-    tags: ["Python", "PCA", "K-Means"],
-    image: {
-      src: "/images/clustering_client.png",
-      alt: "Cluster visualisation of e-commerce customer segments",
-    },
-    links: [
-      {
-        label: "Read the code",
-        href: "https://github.com/pinsdev24/client_segmentation",
-      },
-    ],
-  },
-  {
     slug: "favero-btp",
     title: "Favero BTP",
     category: "client",
@@ -516,13 +593,11 @@ export const projects: readonly Project[] = [
 
 export const selected = {
   kicker: "Selected work",
-  titleStart: "A few things,",
-  titleEmphasis: "chosen on purpose.",
-  lede: "Agents, ML and products, built end to end.",
-  filterLabel: "Show me",
-  /** The curated tier on the home page, in display order (project slugs). */
-  slugs: ["mobyia", "afrik-delices", "ariadne-ai", "studenthub"],
-  seeMore: "Interested? There is more — open the archive",
+  title: "Things I have built and shipped.",
+  lede: "An AI product taken from idea to beta, a food-tech product I founded, and an assistant that cites its sources.",
+  /** The curated tier on the home page, in display order (project slugs). Three is the sweet spot. */
+  slugs: ["mobyia", "afrik-delices", "studenthub"],
+  seeMore: "All projects",
 } as const;
 
 /**
@@ -530,26 +605,124 @@ export const selected = {
  * Same tiers as the home page, one level deeper.
  */
 export const work = {
-  kicker: "The back room",
-  title: "Welcome to the stacks.",
-  lede: "Everything I am happy to show, filed by kind. Pick a drawer.",
-  stats: {
-    projects: "Projects",
-    drawers: "Drawers",
-    years: "Years",
-    live: "Live demos",
-  },
-  drawersTitle: "Drawers",
-  contentsTitle: "In this drawer",
+  kicker: "Projects",
+  title: "Everything I have built.",
+  lede: "Agents, ML systems, research, products and client work, highlights first. Filter by type.",
+  filterLabel: "Filter projects by type",
   githubTitle: "The rest is on GitHub.",
-  githubBody: "Every public repository, including the ones not filed here.",
-  exitTop: "Back to the cover",
-  exitBottom: "Back up to the cover",
-  githubCta: "Still more on GitHub",
+  githubBody: "Every public repository, including experiments not listed here.",
+  githubCta: "Open my GitHub",
 } as const;
 
 export const contact = {
-  kicker: "Colophon",
-  title: "Who made this? Oh, hi.",
-  body: "I'm an AI/ML and software engineer in Brussels. I love building useful AI and the products around it, from agents and ML pipelines to web and mobile apps. If you're working on something like that, write to me.",
+  kicker: "Contact",
+  title: "Let's work together.",
+  body: "I'm looking for a full-time role where AI meets product: agents, ML systems and the apps around them. Based in Belgium, open to on-site, hybrid or remote. Email is the fastest way to reach me.",
 } as const;
+
+/** Home-page summary of the research and certifications. The full story lives on /about. */
+export const credentials = {
+  kicker: "Research & certifications",
+  title: "Checked by other people.",
+  paperLabel: "Published paper",
+  paperSummary:
+    "Self-supervised, multilingual speech representations for languages with almost no transcripts: one encoder trained on raw audio from three African languages, so each one helps the others.",
+  paperMore: { label: "How the method works", href: "/about#research" },
+  certsLabel: "Certifications",
+  verify: "Verify",
+} as const;
+
+/** The /about page: the longer story behind the CV. */
+/** /about: a short personal intro first, then the thread, the research and the field notes. */
+export const about = {
+  kicker: "About",
+  title: "Hi, I'm Prestilien.",
+  intro: [
+    "I studied computer science at the University of Yaoundé I, where my master's research on speech for low-resource African languages was published at CRI 2023. Today I live and work in Belgium.",
+    "What drives me is the moment an idea becomes something people actually use. I like owning a problem from end to end, and I do my best work in teams where everyone can see the whole product: clear decisions, honest code reviews and frequent releases.",
+  ],
+} as const;
+
+/** Turns the literal types of `as const` data into plain strings, so a translation can share the shape. */
+export type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly (infer U)[]
+        ? readonly Widen<U>[]
+        : T extends object
+          ? { readonly [K in keyof T]: Widen<T[K]> }
+          : T;
+
+/** Small words used inside components (labels, screen-reader text). */
+export const ui = {
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  mainNav: "Main",
+  mobileNav: "Mobile",
+  downloadCv: "Download CV",
+  opensInNewTab: "(opens in a new tab)",
+  atAGlance: "At a glance",
+  stack: "Stack",
+  education: "Education",
+  backToTop: "Back to top",
+  language: "Language",
+  switchTo: "Français",
+  switchToShort: "FR",
+  all: "All",
+  keywords: "Keywords",
+  thesis: "Master's thesis",
+  tags: "Tags",
+  projectsShown: { one: "project shown", other: "projects shown" },
+  caseStudyInEnglish: "",
+  workMeta: {
+    title: "All work",
+    description: "Every project in the archive: agents, ML systems, research, products and client sites.",
+  },
+  aboutMeta: {
+    description:
+      "The longer story: founding, shipping and research chapters, the published paper in detail, and the topics I keep coming back to.",
+  },
+};
+
+export const en = {
+  profile,
+  githubArchive,
+  nav,
+  navContact,
+  hero,
+  proofs,
+  experience,
+  skills,
+  journey,
+  fieldNotes,
+  research,
+  certifications,
+  categories,
+  projects,
+  selected,
+  work,
+  contact,
+  credentials,
+  about,
+  ui,
+};
+
+type JourneyStop = {
+  year: string;
+  title: string;
+  tag: string;
+  body: string;
+  lesson: string;
+  image: ImageSlot | null;
+};
+
+export type Content = Widen<Omit<typeof en, "ui" | "projects" | "categories" | "journey">> & {
+  ui: typeof ui;
+  projects: readonly Project[];
+  categories: typeof categories;
+  journey: Widen<Omit<typeof journey, "stops">> & { stops: readonly JourneyStop[] };
+};

@@ -15,7 +15,7 @@ export const caseStudy = {
   seo: {
     title: "Mobyia, a case study",
     description:
-      "How I built Mobyia alone: an iOS assistant for Belgian public transport, with an LLM pipeline, a national trip planner, real-time trip following and a production setup on Google Cloud.",
+      "How I built Mobyia end to end: an iOS assistant for Belgian public transport, with an LLM pipeline, a national trip planner, real-time trip following and a production setup on Google Cloud.",
   },
   folio: "Case study · No. 01",
   back: "All work",
@@ -25,7 +25,7 @@ export const caseStudy = {
     titleStart: "Belgian public transport,",
     titleEmphasis: "in one sentence.",
     lede: "Mobyia is an iPhone assistant for getting around Belgium by train, tram, bus and metro. You type “Atomium” or “arrive in Liège before 9”. It finds the places, plans across all four operators, checks the result against live data and follows the trip until you arrive.",
-    note: "I built it alone, end to end: product, iOS app, backend, transit data and infrastructure.",
+    note: "I owned it end to end, autonomously: product, iOS app, backend, transit data and infrastructure.",
     cta: { label: "Visit the product page", href: productUrl },
     image: {
       src: "/images/mobyia/home.webp",
@@ -34,7 +34,7 @@ export const caseStudy = {
   },
 
   meta: [
-    { label: "Role", value: "Solo: product, design, iOS, backend, data, infrastructure" },
+    { label: "Role", value: "End to end: product, design, iOS, backend, data, infrastructure" },
     { label: "When", value: "November 2026, three weeks to v1.0" },
     { label: "Status", value: "Internal TestFlight beta, App Store listing in preparation" },
     {

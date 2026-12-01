@@ -1,58 +1,88 @@
 import Image from "next/image";
 import Link from "next/link";
-import { hero, profile } from "@/data/site";
+import type { Content } from "@/data/content";
+import { localeHref, type Locale } from "@/i18n/config";
+import ProjectLink, { linkArrow } from "./ProjectLink";
 
-export default function Hero() {
+export default function Hero({ c, lang }: { c: Content; lang: Locale }) {
+  const { hero, profile, proofs, ui } = c;
+  const L = (href: string) => localeHref(lang, href);
   return (
     <section aria-labelledby="hero-title" className="cover">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="cover-masthead folio">
-          <span>A personal field guide</span>
-          <span>{profile.location} <span aria-hidden="true">↗</span></span>
-        </div>
         <div className="cover-spread">
           <div className="cover-copy">
-            <div className="cover-byline">
-              <p><span>{profile.name}</span><br /><span className="text-ink-soft">{profile.role}</span></p>
-            </div>
+            <p className="cover-name">{profile.name}</p>
             <h1 id="hero-title" className="display cover-title font-semibold">
-              <span>{hero.headline.before}</span>{" "}
-              <em>{hero.headline.emphasis}</em>{" "}
-              <span>{hero.headline.after}</span>
+              {hero.headline.before && <span>{hero.headline.before} </span>}
+              <em>{hero.headline.emphasis}</em> <span>{hero.headline.after}</span>
             </h1>
             <p className="cover-intro text-ink-soft">{hero.intro}</p>
+            <p className="cover-status">
+              <span className="status-dot" aria-hidden="true" />
+              {profile.availability}
+            </p>
             <div className="cover-actions">
-              {hero.cta.map((c) => (
-                <Link key={c.href} href={c.href} className={c.kind === "solid" ? "btn btn-solid" : "cover-work-link"}>
-                  {c.label}<span aria-hidden="true">{c.kind === "solid" ? "↓" : "↗"}</span>
+              <Link href={L(hero.cta.primary.href)} className="btn btn-solid">
+                {hero.cta.primary.label} <span aria-hidden="true">↓</span>
+              </Link>
+              {profile.cv ? (
+                <a href={profile.cv} className="btn btn-ghost" download>
+                  {hero.cta.cv} <span aria-hidden="true">↓</span>
+                </a>
+              ) : (
+                <Link href={L(hero.cta.secondary.href)} className="btn btn-ghost">
+                  {hero.cta.secondary.label}
                 </Link>
-              ))}
+              )}
             </div>
+            <ul className="cover-links">
+              {profile.cv && (
+                <li>
+                  <Link href={L(hero.cta.secondary.href)} className="story-link">
+                    {hero.cta.secondary.label}
+                  </Link>
+                </li>
+              )}
+              {profile.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="story-link">
+                    {l.label} <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> {ui.opensInNewTab}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="cover-portrait">
-            <div className="cover-portrait-label folio"><span>Fig. 00</span><span>{hero.portraitLabel}</span></div>
             <figure className="cover-portrait-frame tape">
               <Image
                 src={profile.portrait.src}
                 alt={profile.portrait.alt}
                 width={800}
                 height={1000}
-                sizes="(min-width: 768px) 392px, (min-width: 480px) 336px, 80vw"
+                sizes="(min-width: 768px) 320px, 70vw"
                 priority
               />
               <figcaption className="cover-portrait-caption">
-                <span className="hand">{hero.note}</span>
-                <span aria-hidden="true">↗</span>
+                <span className="hand">{hero.portraitNote}</span>
               </figcaption>
             </figure>
           </div>
         </div>
-        <div className="cover-index">
-          <span className="folio cover-index-label">Inside this field guide</span>
-          <Link href="/#journey"><span>01</span> The thread <span aria-hidden="true">↓</span></Link>
-          <Link href="/#selected"><span>02</span> Selected work <span aria-hidden="true">↓</span></Link>
-          <Link href="/#field-notes"><span>03</span> Field notes <span aria-hidden="true">↓</span></Link>
-        </div>
+
+        <ul className="proof-strip" aria-label={ui.atAGlance}>
+          {proofs.map((p) => (
+            <li key={p.value}>
+              <ProjectLink lang={lang} href={p.href} className="proof-item">
+                <span className="proof-value">{p.value}</span>
+                <span className="proof-label">
+                  {p.label} <span aria-hidden="true">{linkArrow(p.href)}</span>
+                </span>
+              </ProjectLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
