@@ -20,7 +20,7 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
   mobyia: {
     kind: "Étude de cas · app iOS & backend cloud",
     blurb:
-      "Les transports publics belges en une phrase : un pipeline LLM, un planificateur national couvrant quatre opérateurs et le suivi en temps réel, livré seul jusqu'à une bêta TestFlight.",
+      "Les transports publics belges en une phrase : un pipeline LLM, un planificateur national couvrant quatre opérateurs et le suivi en temps réel, porté de bout en bout jusqu'à une bêta TestFlight.",
     links: ["Lire l'étude de cas", "Page produit"],
     alt: "Trois écrans iPhone de Mobyia : une conversation avec des cartes de trajet, l'écran d'accueil et un trajet avec sa carte",
   },
@@ -100,13 +100,13 @@ export const fr: Content = {
   profile: {
     ...en.profile,
     role: "Ingénieur IA & logiciel",
-    location: "Bruxelles, Belgique",
-    availability: "Ouvert à un CDI · Bruxelles ou à distance",
+    location: "Belgique",
+    availability: "Ouvert à un CDI · Basé en Belgique",
     portrait: { ...en.profile.portrait, alt: "Portrait de Prestilien Pindoh" },
     seo: {
       title: "Prestilien Pindoh — Ingénieur IA & logiciel",
       description:
-        "Ingénieur IA et logiciel à Bruxelles, ouvert à un CDI. Agents LLM, systèmes de ML et les applications web et mobiles qui les entourent, plus une recherche publiée sur la parole pour les langues africaines peu dotées.",
+        "Ingénieur IA et logiciel basé en Belgique, ouvert à un CDI. Agents LLM, systèmes de ML et les applications web et mobiles qui les entourent, plus une recherche publiée sur la parole pour les langues africaines peu dotées.",
     },
   },
   githubArchive: en.githubArchive,
@@ -132,7 +132,7 @@ export const fr: Content = {
   proofs: merge(en.proofs, [
     { value: "Recherche publiée", label: "Springer · CRI 2023" },
     { value: "Certifié AWS", label: "Developer · Associate" },
-    { value: "App iOS livrée seul", label: "Mobyia · bêta TestFlight" },
+    { value: "App iOS menée de bout en bout", label: "Mobyia · bêta TestFlight" },
     { value: "Stage ingénieur IA", label: "Multitel · 2026" },
   ]),
   experience: {
@@ -173,7 +173,7 @@ export const fr: Content = {
       { name: "IA & LLM", items: ["LangGraph", "Systèmes multi-agents", "RAG avec citations", "Pipelines LLM", "Humain dans la boucle"] },
       { name: "ML & recherche", items: ["Python", "TorchRL", "XGBoost", "MLflow", "Apprentissage autosupervisé", "Parole", "Explicabilité (XAI)"] },
       { name: "Backend & cloud", items: ["FastAPI", "PostgreSQL", "Docker", "CI/CD", "AWS", "Google Cloud", "Terraform"] },
-      { name: "Apps & produit", items: ["SwiftUI", "Next.js", "Tailwind CSS", "Applications mobiles", "Vision produit"] },
+      { name: "Apps & produit", items: ["SwiftUI", "Flutter", "Next.js", "Tailwind CSS", "Applications mobiles", "Vision produit"] },
     ],
   },
   journey: {
@@ -284,26 +284,22 @@ export const fr: Content = {
     ...en.selected,
     kicker: "Projets choisis",
     title: "Ce que j'ai construit et livré.",
-    lede: "Un produit IA livré seul, une recherche qui cite ses sources, et un modèle mené jusqu'à la production.",
+    lede: "Un produit IA mené de l'idée à la bêta, une recherche qui cite ses sources, et un modèle mené jusqu'à la production.",
     seeMore: "Tous les projets",
   },
   work: {
-    kicker: "L'arrière-boutique",
-    title: "Bienvenue dans les archives.",
-    lede: "Tout ce que je suis content de montrer, rangé par type. Choisissez un tiroir.",
-    stats: { projects: "Projets", drawers: "Tiroirs", years: "Années", live: "Démos en ligne" },
-    drawersTitle: "Tiroirs",
-    contentsTitle: "Dans ce tiroir",
+    kicker: "Projets",
+    title: "Tout ce que j'ai construit.",
+    lede: "Agents, systèmes de ML, recherche, produits et projets clients, les plus marquants en premier. Filtrez par type.",
+    filterLabel: "Filtrer les projets par type",
     githubTitle: "Le reste est sur GitHub.",
-    githubBody: "Tous les dépôts publics, y compris ceux qui ne sont pas rangés ici.",
-    exitTop: "Retour à l'accueil",
-    exitBottom: "Remonter à l'accueil",
-    githubCta: "Encore plus sur GitHub",
+    githubBody: "Tous les dépôts publics, y compris les expériences qui ne sont pas listées ici.",
+    githubCta: "Ouvrir mon GitHub",
   },
   contact: {
     kicker: "Contact",
     title: "Travaillons ensemble.",
-    body: "Je cherche un CDI là où l'IA rencontre le produit : agents, systèmes de ML et les applications autour. Basé à Bruxelles, ouvert à l'hybride ou au télétravail. Le plus rapide pour me joindre, c'est l'email.",
+    body: "Je cherche un CDI là où l'IA rencontre le produit : agents, systèmes de ML et les applications autour. Basé en Belgique, ouvert au présentiel, à l'hybride ou au télétravail. Le plus rapide pour me joindre, c'est l'email.",
   },
   credentials: {
     kicker: "Recherche & certifications",

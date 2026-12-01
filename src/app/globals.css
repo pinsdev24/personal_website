@@ -1045,56 +1045,6 @@ body {
   }
 }
 
-/* The back room: dark theme for the archive page */
-.theme-night {
-  --color-paper: #15120f;
-  --color-paper-deep: #1f1b16;
-  --color-card: #1b1814;
-  --color-ink: #efe6d2;
-  --color-ink-soft: #b9ae99;
-  --color-marker: #f3d768;
-  --color-vermilion: #ff6a4a;
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  background-image: radial-gradient(
-      1px 1px at 12% 18%,
-      rgb(239 230 210 / 0.5),
-      transparent
-    ),
-    radial-gradient(1px 1px at 78% 34%, rgb(239 230 210 / 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 44% 72%, rgb(239 230 210 / 0.35), transparent),
-    radial-gradient(1px 1px at 90% 88%, rgb(239 230 210 / 0.4), transparent),
-    radial-gradient(1px 1px at 22% 92%, rgb(239 230 210 / 0.3), transparent);
-}
-
-.theme-night ::selection {
-  background: var(--color-marker);
-  color: #15120f;
-}
-
-.work-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  background: #15120f;
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .work-curtain {
-    opacity: 1;
-    animation: curtain-lift 0.9s ease-out 0.05s forwards;
-  }
-}
-
-@keyframes curtain-lift {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 /* Case study (/mobyia): sections, phone frames, the spec sheet and the table. */
 .case-section {
   margin-top: 5rem;

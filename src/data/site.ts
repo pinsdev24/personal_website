@@ -24,9 +24,9 @@ export const profile = {
   name: "Prestilien Pindoh",
   shortName: "Prestilien",
   role: "AI & software engineer",
-  location: "Brussels, Belgium",
+  location: "Belgium",
   /** One line a recruiter reads first: what you are open to. */
-  availability: "Open to full-time roles · Brussels or remote",
+  availability: "Open to full-time roles · Based in Belgium",
   /**
    * Public path of the CV, e.g. "/cv/prestilien-pindoh-cv.pdf" (file in `public/cv/`).
    * Leave null until the PDF is ready: every "Download CV" button stays hidden.
@@ -48,7 +48,7 @@ export const profile = {
   seo: {
     title: "Prestilien Pindoh — AI & software engineer",
     description:
-      "AI and software engineer in Brussels, open to full-time roles. LLM agents, ML systems and the web and mobile apps around them, plus published research on speech for low-resource African languages.",
+      "AI and software engineer based in Belgium, open to full-time roles. LLM agents, ML systems and the web and mobile apps around them, plus published research on speech for low-resource African languages.",
   },
 } as const;
 
@@ -95,7 +95,7 @@ export const proofs = [
     href: "https://www.credly.com/badges/a20ef315-4458-4d29-9639-112695053779/public_url",
   },
   {
-    value: "iOS app, shipped solo",
+    value: "iOS app, built end to end",
     label: "Mobyia · TestFlight beta",
     href: "/mobyia",
   },
@@ -170,7 +170,7 @@ export const skills = {
     },
     {
       name: "Apps & product",
-      items: ["SwiftUI", "Next.js", "Tailwind CSS", "Mobile apps", "Product direction"],
+      items: ["SwiftUI", "Flutter", "Next.js", "Tailwind CSS", "Mobile apps", "Product direction"],
     },
   ],
 } as const;
@@ -430,7 +430,7 @@ export const projects: readonly Project[] = [
     category: "ai",
     kind: "Case study · iOS app & cloud backend",
     blurb:
-      "Belgian public transport in one sentence: an LLM pipeline, a national trip planner across four operators and real-time trip following, shipped alone to a TestFlight beta.",
+      "Belgian public transport in one sentence: an LLM pipeline, a national trip planner across four operators and real-time trip following, owned end to end up to a TestFlight beta.",
     year: "2026",
     tags: ["SwiftUI", "LLM pipeline", "OpenTripPlanner", "GTFS-RT", "Google Cloud", "Terraform"],
     image: {
@@ -617,7 +617,7 @@ export const projects: readonly Project[] = [
 export const selected = {
   kicker: "Selected work",
   title: "Things I have built and shipped.",
-  lede: "An AI product shipped alone, grounded retrieval, and a model taken all the way to production.",
+  lede: "An AI product taken from idea to beta, grounded retrieval, and a model taken all the way to production.",
   /** The curated tier on the home page, in display order (project slugs). Three is the sweet spot. */
   slugs: ["mobyia", "studenthub", "mlops-fraud-detection"],
   seeMore: "All projects",
@@ -628,28 +628,19 @@ export const selected = {
  * Same tiers as the home page, one level deeper.
  */
 export const work = {
-  kicker: "The back room",
-  title: "Welcome to the stacks.",
-  lede: "Everything I am happy to show, filed by kind. Pick a drawer.",
-  stats: {
-    projects: "Projects",
-    drawers: "Drawers",
-    years: "Years",
-    live: "Live demos",
-  },
-  drawersTitle: "Drawers",
-  contentsTitle: "In this drawer",
+  kicker: "Projects",
+  title: "Everything I have built.",
+  lede: "Agents, ML systems, research, products and client work, highlights first. Filter by type.",
+  filterLabel: "Filter projects by type",
   githubTitle: "The rest is on GitHub.",
-  githubBody: "Every public repository, including the ones not filed here.",
-  exitTop: "Back to the cover",
-  exitBottom: "Back up to the cover",
-  githubCta: "Still more on GitHub",
+  githubBody: "Every public repository, including experiments not listed here.",
+  githubCta: "Open my GitHub",
 } as const;
 
 export const contact = {
   kicker: "Contact",
   title: "Let's work together.",
-  body: "I'm looking for a full-time role where AI meets product: agents, ML systems and the apps around them. Based in Brussels, open to hybrid or remote. Email is the fastest way to reach me.",
+  body: "I'm looking for a full-time role where AI meets product: agents, ML systems and the apps around them. Based in Belgium, open to on-site, hybrid or remote. Email is the fastest way to reach me.",
 } as const;
 
 /** Home-page summary of the research and certifications. The full story lives on /about. */
