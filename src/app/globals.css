@@ -414,52 +414,6 @@ body {
   transform: rotate(-3deg);
 }
 
-/* The mechanical sketch lives beside the interests that inspired it. */
-.field-experiment {
-  display: grid;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 3rem;
-  padding: 1.5rem 0;
-  border-block: 1px solid rgb(28 24 20 / 0.25);
-}
-.field-experiment-art {
-  width: 100%;
-  max-width: 26rem;
-  justify-self: center;
-}
-.field-experiment-copy {
-  padding: 0 0.5rem 1rem;
-}
-.field-experiment-instruction {
-  max-width: 23rem;
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  color: var(--color-ink-soft);
-}
-.thread-machine {
-  position: relative;
-  outline-offset: 6px;
-}
-.thread-machine svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.thread-machine-help {
-  position: absolute;
-  top: 9%;
-  right: 7%;
-  font-size: 0.66rem;
-  color: var(--color-ink-soft);
-  border-bottom: 1px solid rgb(28 24 20 / 0.3);
-}
-.thread-machine-help > span:not(.sr-only) {
-  display: inline-block;
-  margin-left: 0.4rem;
-  color: var(--color-vermilion);
-}
-
 /* The chapter index stays in reach while the stitch catches up with the reader. */
 .journey-section {
   overflow-x: clip;
@@ -597,13 +551,6 @@ body {
   .proof-item {
     padding: 1.1rem 1.25rem;
   }
-  .field-experiment {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
-  .field-experiment-copy {
-    padding: 1rem 2rem 1rem 0;
-  }
   .cover-intro {
     font-size: 1.18rem;
   }
@@ -674,9 +621,6 @@ body {
     margin-left: -2.5rem;
     width: 28px;
     text-align: center;
-  }
-  .thread-machine-help {
-    display: none;
   }
 }
 
@@ -907,7 +851,7 @@ body {
 
 .art-agent {
   offset-path: path("M54 232 L102 232 L102 40 L294 40");
-  offset-distance: 0%;
+  offset-distance: 100%;
 }
 
 .art-bar {
@@ -931,26 +875,31 @@ body {
   .art-pulse {
     animation: art-pulse 2.4s ease-in-out infinite;
   }
+  /* Field-note figures (control, rover, RL) play once and stay on their end state. */
   .art-sweep {
-    animation: art-spin 6s linear infinite;
+    animation: art-spin 3.2s ease-in-out 1 both;
   }
   .art-march {
-    animation: art-march 2.4s linear infinite;
+    animation: art-march 3.2s linear 1 both;
   }
   .art-bar {
     animation: art-bar 1.7s ease-in-out infinite alternate;
   }
   .art-draw {
-    animation: art-draw 6s linear infinite;
+    animation: art-draw 2.8s ease-out 1 both;
   }
   .art-draw-slow {
-    animation-duration: 9s;
+    animation-duration: 3.6s;
   }
   .art-ride {
-    animation: art-ride 6s linear infinite;
+    animation: art-ride 2.8s ease-out 1 both;
   }
   .art-agent {
-    animation: art-ride 9s linear infinite;
+    animation: art-ride 3.6s ease-in-out 1 both;
+  }
+  /* Wait until the figure scrolls into view, so the single run is seen. */
+  .js .reveal:not(.is-in) :is(.art-sweep, .art-march, .art-draw, .art-ride, .art-agent) {
+    animation-play-state: paused;
   }
 }
 
@@ -1026,21 +975,19 @@ body {
 }
 
 @keyframes art-draw {
-  0% {
+  from {
     stroke-dashoffset: 1;
   }
-  55%,
-  100% {
+  to {
     stroke-dashoffset: 0;
   }
 }
 
 @keyframes art-ride {
-  0% {
+  from {
     offset-distance: 0%;
   }
-  55%,
-  100% {
+  to {
     offset-distance: 100%;
   }
 }

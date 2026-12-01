@@ -2,7 +2,6 @@ import type { Content } from "@/data/content";
 import type { Locale } from "@/i18n/config";
 import Reveal from "./Reveal";
 import { ControlLoop, GridWorld, RoverLidar } from "./art/Illustrations";
-import ThreadMachine from "./art/ThreadMachine";
 
 const ART = {
   control: ControlLoop,
@@ -11,7 +10,7 @@ const ART = {
 } as const;
 
 export default function FieldNotes({ c }: { c: Content; lang: Locale }) {
-  const { fieldNotes, ui } = c;
+  const { fieldNotes } = c;
   return (
     <section
       id="field-notes"
@@ -52,20 +51,6 @@ export default function FieldNotes({ c }: { c: Content; lang: Locale }) {
         })}
       </ul>
 
-      <Reveal className="field-experiment">
-        <div className="field-experiment-art">
-          <ThreadMachine t={ui.machine} />
-        </div>
-        <div className="field-experiment-copy">
-          <p className="folio">{fieldNotes.experiment.kicker}</p>
-          <h3 className="display mt-3 text-3xl font-semibold sm:text-4xl">
-            {fieldNotes.experiment.title}
-          </h3>
-          <p className="mt-4 max-w-md text-ink-soft">{fieldNotes.experiment.body}</p>
-          <p className="field-experiment-instruction">{fieldNotes.experiment.instruction}</p>
-          <p className="hand mt-5 text-2xl">{fieldNotes.experiment.note}</p>
-        </div>
-      </Reveal>
     </section>
   );
 }

@@ -21,7 +21,7 @@ Certifications: AWS Certified Developer – Associate; LangChain Academy credent
 Portfolio: https://prestilienpindoh.me
 Featured AI work: Ariadne AI (multi-agent career workflow with semantic matching, human review, role scouting, and explicit LangGraph control flow) and StudentHub (RAG over academic documents with grounded answers, citations, and quiz generation).
 Other work: MLOps Fraud Detection (XGBoost, MLflow, FastAPI, Docker, CI/CD), client segmentation (PCA and K-Means), Vente Pro, Afrik Delices, Valide, and Favero BTP.
-Experience: AI Engineer Intern at Multitel; Founder and Product Engineer at Afrik Delices; Full Stack Developer at Surfyn; Co-founder and CTO at VALIDE.
+Experience: AI Engineer Intern at Multitel; Founder and Product Engineer at Afrik Delices (8,000+ users, about 50 daily active); Full Stack Developer at Surfyn; Co-founder and CTO at VALIDE.
 When asked why a team should hire Prestilien, emphasize production ownership, system thinking, AI and software breadth, product judgment, and his ability to build beyond demos. Do not invent metrics, employers, or technologies beyond this context. If you don't know, say so.`
 
 export async function POST(req: Request) {

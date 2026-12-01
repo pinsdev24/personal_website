@@ -40,7 +40,7 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
   },
   "afrik-delices": {
     kind: "Produit fondé et construit",
-    blurb: "Un produit culinaire qui fait découvrir des recettes africaines authentiques, sur le web et le mobile.",
+    blurb: "Un produit culinaire qui fait découvrir des recettes africaines authentiques, sur le web et le mobile. Plus de 8 000 utilisateurs, environ 50 actifs chaque jour.",
     links: ["Voir en ligne"],
     alt: "Page d'accueil d'Afrik Delices : « Toute l'Afrique. À votre table. » à côté de trois téléphones montrant l'app",
   },
@@ -134,7 +134,7 @@ export const fr: Content = {
     { value: "Recherche publiée", label: "Springer · CRI 2023" },
     { value: "Certifié AWS", label: "Developer · Associate" },
     { value: "App iOS menée de bout en bout", label: "Mobyia · bêta TestFlight" },
-    { value: "Stage ingénieur IA", label: "Multitel · 2026" },
+    { value: "8 000+ utilisateurs", label: "Afrik Delices · ~50 actifs par jour" },
   ]),
   experience: {
     kicker: "Expérience",
@@ -148,7 +148,7 @@ export const fr: Content = {
       {
         period: "2023 – aujourd'hui",
         role: "Fondateur & product engineer",
-        body: "Une plateforme food-tech de recettes africaines authentiques, sur le web et le mobile. Je porte la vision produit et l'ingénierie, y compris l'assistant IA Chef Delice.",
+        body: "Une plateforme food-tech de recettes africaines authentiques, sur le web et le mobile, utilisée par plus de 8 000 personnes (environ 50 actives chaque jour). Je porte la vision produit et l'ingénierie, y compris l'assistant IA Chef Delice.",
         tags: ["Produit", "Mobile", "IA"],
       },
       {
@@ -221,14 +221,6 @@ export const fr: Content = {
   fieldNotes: {
     kicker: "Carnet de terrain",
     title: "Trois sujets qui ne me quittent pas.",
-    experiment: {
-      kicker: "Étude interactive",
-      title: "Un peu de curiosité, en mouvement.",
-      body: "Déplacez l'aiguille et regardez le bras trouver son chemin. Une petite esquisse de la façon dont la géométrie transforme une intention en mouvement.",
-      instruction:
-        "Déplacez le curseur ou touchez le dessin. Au clavier, placez le focus sur le bras et utilisez les flèches ; Début le remet à zéro.",
-      note: "Allez-y, tirez le fil.",
-    },
     figures: merge(en.fieldNotes.figures, [
       { title: "Automatique", body: "Boucler la boucle, mesurer l'erreur, rester stable. La plus vieille bonne idée de l'ingénierie." },
       { title: "Robotique", body: "Là où le logiciel doit enfin affronter la gravité, le bruit et un sol qui n'est pas plat." },
@@ -344,14 +336,6 @@ export const fr: Content = {
     tags: "Tags",
     projectsShown: { one: "projet affiché", other: "projets affichés" },
     caseStudyInEnglish: "Cette étude de cas n'existe qu'en anglais pour l'instant.",
-    machine: {
-      label: "Bras robotisé interactif qui guide une aiguille",
-      art: "Un bras mécanique tient une aiguille et tire un fil vermillon depuis une bobine",
-      note1: "une idée → un petit mouvement",
-      note2: "le fil conducteur",
-      help: "Guidez l'aiguille",
-      helpSr: ". Déplacez le curseur, touchez le dessin ou utilisez les flèches. Début pour remettre à zéro.",
-    },
     workMeta: {
       title: "Tous les projets",
       description: "Tous les projets des archives : agents, systèmes de ML, recherche, produits et sites clients.",

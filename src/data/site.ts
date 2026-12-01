@@ -100,9 +100,9 @@ export const proofs = [
     href: "/mobyia",
   },
   {
-    value: "AI engineer intern",
-    label: "Multitel · 2026",
-    href: "/#experience",
+    value: "8,000+ users",
+    label: "Afrik Delices · ~50 daily active",
+    href: "https://afrikdelices.com/",
   },
 ] as const;
 
@@ -124,7 +124,7 @@ export const experience = {
       role: "Founder & product engineer",
       org: "Afrik Delices",
       href: "https://afrikdelices.com/",
-      body: "A food-tech platform for authentic African recipes, on web and mobile. I own the product direction and the engineering, including the Chef Delice AI assistant.",
+      body: "A food-tech platform for authentic African recipes, on web and mobile, used by 8,000+ people (about 50 daily active). I own the product direction and the engineering, including the Chef Delice AI assistant.",
       tags: ["Product", "Mobile", "AI"],
     },
     {
@@ -271,13 +271,6 @@ export const journey = {
 export const fieldNotes = {
   kicker: "Field notes",
   title: "Three things I cannot stop thinking about.",
-  experiment: {
-    kicker: "Interactive study",
-    title: "A little curiosity, in motion.",
-    body: "Move the needle and watch the arm find its way. A small sketch of how geometry turns intention into movement.",
-    instruction: "Move your cursor or tap the sketch. With a keyboard, focus the arm and use the arrow keys; Home resets it.",
-    note: "Go on, pull the thread.",
-  },
   figures: [
     {
       id: "control",
@@ -448,7 +441,7 @@ export const projects: readonly Project[] = [
     category: "product",
     kind: "Founder-built product",
     blurb:
-      "A culinary product connecting people with authentic African recipes across web and mobile.",
+      "A culinary product connecting people with authentic African recipes across web and mobile. 8,000+ users, about 50 active every day.",
     year: "2023 →",
     tags: ["Product", "Mobile", "AI"],
     image: {
@@ -703,14 +696,6 @@ export const ui = {
   tags: "Tags",
   projectsShown: { one: "project shown", other: "projects shown" },
   caseStudyInEnglish: "",
-  machine: {
-    label: "Interactive robot arm guiding a sewing needle",
-    art: "A mechanical arm holds a needle, pulling a vermilion thread from a spool",
-    note1: "an idea → a little movement",
-    note2: "the common thread",
-    help: "Guide the needle",
-    helpSr: ". Move your cursor, tap the sketch, or use the arrow keys. Press Home to reset.",
-  },
   workMeta: {
     title: "All work",
     description: "Every project in the archive: agents, ML systems, research, products and client sites.",
