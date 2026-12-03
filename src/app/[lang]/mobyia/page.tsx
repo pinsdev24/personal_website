@@ -122,7 +122,7 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
               <NewTab />
             </a>
             <a href="#decisions" className="story-link text-[0.95rem] font-semibold">
-              Skip to the hard parts <span aria-hidden="true">↓</span>
+              {hero.skip} <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -203,6 +203,17 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
           ))}
         </ul>
         <p className="mt-6 text-sm italic text-ink-soft">{cs.screens.note}</p>
+        <div className="mt-16">
+          <h3 className="folio">{cs.screens.featuresTitle}</h3>
+          <ul className="mt-4 grid gap-px overflow-hidden border border-ink/50 bg-ink/30 sm:grid-cols-2 lg:grid-cols-3">
+            {cs.screens.features.map((f) => (
+              <li key={f.title} className="bg-card p-5">
+                <p className="font-semibold">{f.title}</p>
+                <p className="mt-2 text-[0.95rem] text-ink-soft">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* 03 · System */}
@@ -242,34 +253,19 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
 
       {/* 04 · Decisions */}
       <Section id="decisions" meta={sections.decisions} wide>
-        <ol className="border-t border-ink">
+        <ol className="grid gap-x-12 md:grid-cols-2">
           {cs.decisions.map((d, i) => (
-            <li key={d.title} className="border-b border-ink py-10 md:py-14">
-              <Reveal as="article" className="grid gap-6 md:grid-cols-12 md:gap-12">
-                <header className="self-start md:sticky md:top-24 md:col-span-4">
-                  <p aria-hidden="true" className="case-number">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="display mt-3 text-3xl font-semibold md:text-[2.1rem]">{d.title}</h3>
-                </header>
-                <dl className="case-spec md:col-span-8">
-                  <div>
-                    <dt className="folio">{labels.problem}</dt>
-                    <dd className="text-ink-soft">{d.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="folio">{labels.action}</dt>
-                    <dd className="text-ink-soft">{d.action}</dd>
-                  </div>
-                  <div>
-                    <dt className="folio">{labels.result}</dt>
-                    <dd className="font-semibold">{d.result}</dd>
-                  </div>
-                  <div>
-                    <dt className="folio">{labels.tradeoff}</dt>
-                    <dd className="text-ink-soft">{d.tradeoff}</dd>
-                  </div>
-                </dl>
+            <li key={d.title} className="border-t border-ink pb-10 pt-6 md:pb-14">
+              <Reveal as="article">
+                <p aria-hidden="true" className="case-number">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="display mt-3 text-3xl font-semibold md:text-[2rem]">{d.title}</h3>
+                <p className="mt-4 text-ink-soft md:leading-relaxed">{d.body}</p>
+                <p className="mt-4">
+                  <span className="folio mr-2 text-vermilion">{labels.result}</span>
+                  <span className="font-semibold">{d.result}</span>
+                </p>
               </Reveal>
             </li>
           ))}
@@ -281,7 +277,7 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
         <p className="text-lg text-ink-soft">{cs.evaluation.lede}</p>
         <div className="mt-8 overflow-x-auto">
           <table className="case-table">
-            <caption className="sr-only">Model comparison for the assistant, 21 November 2026</caption>
+            <caption className="sr-only">{cs.evaluation.tableCaption}</caption>
             <thead>
               <tr>
                 {cs.evaluation.columns.map((c, i) => (
@@ -295,8 +291,9 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
               {cs.evaluation.rows.map((r) => (
                 <tr key={r[0]}>
                   <th scope="row">{r[0]}</th>
-                  <td>{r[1]}</td>
-                  <td>{r[2]}</td>
+                  {r.slice(1).map((v, i) => (
+                    <td key={i}>{v}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -306,20 +303,7 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
         <p className="mt-6 text-[1.02rem]">{cs.evaluation.reading}</p>
       </Section>
 
-      {/* 06 · Errata */}
-      <Section id="errata" meta={sections.errata}>
-        <ol className="grid gap-5 sm:grid-cols-2">
-          {cs.errata.map((e, i) => (
-            <li key={e.title} className="page-card p-5 md:p-6">
-              <p className="folio text-vermilion">Erratum {i + 1}</p>
-              <h3 className="display mt-2 text-2xl font-semibold leading-tight">{e.title}</h3>
-              <p className="mt-3 text-[0.95rem] text-ink-soft">{e.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* 07 · Timeline */}
+      {/* 06 · Timeline */}
       <Section id="timeline" meta={sections.timeline}>
         <ol className="divide-y divide-ink/20 border-y border-ink">
           {cs.timeline.map((t) => (
@@ -329,10 +313,10 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs italic text-ink-soft">All dates November 2026.</p>
+        <p className="mt-3 text-xs italic text-ink-soft">{cs.timelineNote}</p>
       </Section>
 
-      {/* 08 · Next */}
+      {/* 07 · Next */}
       <Section id="next" meta={sections.next}>
         <ol className="space-y-4">
           {cs.next.map((n, i) => (
