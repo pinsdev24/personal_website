@@ -59,7 +59,7 @@ const en = {
     paragraphs: [
       "I grew up in Cameroon, where a dish is never only food. Ndolè means Sunday. Eru carries the stories of the South-West. Poulet DG means there is something to celebrate. These recipes are rarely written down. They pass from hand to hand, from one generation to the next, in kitchens where the measure is “a little” and the timing is “when it smells right”.",
       "That way of passing things on is beautiful, and it is fragile. When people move to another city or another country, or simply get busy, the gestures stop being shown. Ask someone far from home how to make the sauce they grew up with, and the answer is often a phone call, a blurry video, or nothing at all.",
-      "Online, the picture was not much better. The few digital resources were scattered and thin: short recipes without context, approximate measures, dull photos. Nothing that did justice to the richness of our cuisines, or made anyone want to cook them.",
+      "Online, the picture was not much better. The few digital resources were scattered and thin: short recipes without context and dull photos. Nothing that did justice to the richness of our cuisines, or made anyone want to cook them.",
       "Afrik Delices began with one question: why should our cuisines be harder to find than any other?",
     ],
   },
@@ -195,7 +195,7 @@ const fr: AfrikDelicesStory = {
     paragraphs: [
       "J'ai grandi au Cameroun, où un plat n'est jamais seulement de la nourriture. Le ndolè, c'est le dimanche. L'eru porte les histoires du Sud-Ouest. Le poulet DG, c'est qu'il y a quelque chose à fêter. Ces recettes s'écrivent rarement. Elles passent de main en main, d'une génération à l'autre, dans des cuisines où la mesure, c'est « un peu », et la cuisson, c'est « quand ça sent bon ».",
       "Cette transmission est belle, et elle est fragile. Quand on part vivre dans une autre ville ou un autre pays, ou qu'on manque simplement de temps, les gestes ne sont plus montrés. Demandez à quelqu'un loin de chez lui comment faire la sauce de son enfance : la réponse, c'est souvent un appel, une vidéo floue, ou rien du tout.",
-      "En ligne, ce n'était guère mieux. Les rares ressources numériques étaient pauvres et éparpillées : des recettes sans contexte, des mesures approximatives, des photos ternes. Rien qui rende justice à la richesse de nos cuisines, ni qui donne envie de les cuisiner.",
+      "En ligne, ce n'était guère mieux. Les rares ressources numériques étaient pauvres et éparpillées : des recettes sans contexte et des photos ternes. Rien qui rende justice à la richesse de nos cuisines, ni qui donne envie de les cuisiner.",
       "Afrik Delices est né d'une question : pourquoi nos cuisines seraient-elles plus difficiles à trouver que les autres ?",
     ],
   },
