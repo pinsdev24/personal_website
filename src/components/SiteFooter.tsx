@@ -9,15 +9,7 @@ export default function SiteFooter({ c }: { c: Content; lang: Locale }) {
         <p className="folio">{contact.kicker}</p>
         <h2 className="display mt-3 text-4xl sm:text-5xl md:text-6xl">{contact.title}</h2>
         <p className="mt-5 max-w-2xl text-lg text-ink-soft">{contact.body}</p>
-        <p className="mt-7">
-          <a
-            href={`mailto:${profile.email}`}
-            className="story-link font-display text-2xl break-all sm:text-3xl"
-          >
-            {profile.email}
-          </a>
-        </p>
-        <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
+        <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
           {profile.cv && (
             <li>
               <a href={profile.cv} download className="btn btn-solid">
@@ -25,6 +17,11 @@ export default function SiteFooter({ c }: { c: Content; lang: Locale }) {
               </a>
             </li>
           )}
+          <li>
+            <a href={`mailto:${profile.email}`} title={profile.email} className="story-link">
+              Email <span aria-hidden="true">↗</span>
+            </a>
+          </li>
           {profile.links.map((l) => (
             <li key={l.href}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" className="story-link">
