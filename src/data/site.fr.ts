@@ -41,7 +41,7 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
   "afrik-delices": {
     kind: "Produit fondé et construit",
     blurb: "Un produit culinaire qui fait découvrir des recettes africaines authentiques, sur le web et le mobile. Plus de 8 000 utilisateurs, environ 50 actifs chaque jour.",
-    links: ["Voir en ligne"],
+    links: ["Lire l'histoire", "Voir en ligne"],
     alt: "Page d'accueil d'Afrik Delices : « Toute l'Afrique. À votre table. » à côté de trois téléphones montrant l'app",
   },
   studenthub: {
