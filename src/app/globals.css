@@ -825,31 +825,6 @@ body {
   color: var(--color-vermilion);
 }
 
-.case-spec {
-  display: grid;
-  gap: 1.4rem;
-}
-
-.case-spec > div {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.case-spec dd {
-  line-height: 1.65;
-}
-
-@media (min-width: 640px) {
-  .case-spec > div {
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1.5rem;
-  }
-
-  .case-spec dt {
-    padding-top: 0.3rem;
-  }
-}
-
 .case-table {
   width: 100%;
   min-width: 34rem;

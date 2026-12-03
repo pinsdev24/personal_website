@@ -1,6 +1,7 @@
 /**
- * Fig. 1 of the Mobyia case study: one assistant turn and the minute tick.
+ * Fig. 1 of the Mobyia case study: one assistant turn and trip following.
  * Ink on paper, with vermilion kept for the four numbered steps only.
+ * Deliberately high level: it shows the parts, not how they work inside.
  */
 
 const INK = "var(--color-ink)";
@@ -97,11 +98,10 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
     >
       <title id="mob-arch-title">Mobyia architecture</title>
       <desc id="mob-arch-desc">
-        The iPhone app calls the API over REST and server-sent events. The API writes each turn to
-        PostgreSQL and creates a Cloud Tasks task for the worker. The worker calls GPT-6 Luna, the
-        transit MCP server (which uses OpenTripPlanner and the GTFS real-time feeds) and Apple Push
-        Notifications. PostgreSQL notifies the API when a turn changes. A scheduler ticks the worker
-        every minute to follow trips. Push notifications and Live Activity updates go back to the iPhone.
+        The iPhone app talks to the API, which stores each turn in PostgreSQL and hands it to the
+        worker. The worker runs the assistant: an agent on GPT-6 Luna that calls the transit MCP
+        server, which uses OpenTripPlanner and the operators’ live feeds. Results stream back to the
+        app. The worker also follows trips and sends push notifications and Live Activity updates.
       </desc>
       <defs>
         <marker id="mob-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -120,29 +120,24 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
 
       {/* App <-> API */}
       <path d="M170 280 H200 V133 H246" {...line} markerStart="url(#mob-arrow)" />
-      <Label x={192} y={212} anchor="middle" rotate={-90}>REST · SSE</Label>
+      <Label x={192} y={212} anchor="middle" rotate={-90}>HTTPS · stream</Label>
 
       {/* API */}
-      <Box x={250} y={90} w={200} h={86} title="API" lines={["REST + server-sent events", "scales to zero"]} />
+      <Box x={250} y={90} w={200} h={86} title="API" lines={["accounts · conversations", "streamed answers"]} />
 
-      {/* API -> Tasks -> Worker */}
-      <path d="M350 176 V218" {...line} />
-      <rect x={290} y={222} width={120} height={34} rx={17} fill={CARD} stroke={INK} strokeWidth={1.4} />
-      <text x={350} y={243.5} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={INK}>
-        Cloud Tasks
-      </text>
-      <Label x={420} y={243}>run id only</Label>
-      <path d="M350 256 V296" {...line} />
-      <Step x={327} y={198} n={1} />
+      {/* API -> Worker */}
+      <path d="M350 176 V296" {...line} />
+      <Label x={362} y={242}>hand over the turn</Label>
+      <Step x={327} y={236} n={1} />
 
       {/* Worker */}
-      <Box x={250} y={300} w={200} h={100} title="Worker" lines={["understand · resolve", "plan · write · follow"]} />
+      <Box x={250} y={300} w={200} h={100} title="Worker" lines={["assistant agent", "trip following"]} />
       <Step x={250} y={300} n={2} />
 
       {/* Scheduler -> Worker */}
       <rect x={270} y={466} width={160} height={34} rx={17} fill={CARD} stroke={INK} strokeWidth={1.4} />
       <text x={350} y={487.5} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={INK}>
-        Tick, every minute
+        Trip following
       </text>
       <path d="M350 466 V404" {...line} />
       <Step x={270} y={466} n={4} />
@@ -155,20 +150,20 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
           PostgreSQL
         </text>
         <text x={595} y={265} textAnchor="middle" fontSize={11.5} fill={SOFT}>
-          queue + source of truth
+          conversations · trips
         </text>
       </g>
 
       {/* API -> DB, DB -> API (notify) */}
       <path d="M450 112 H625 V186" {...line} />
-      <Label x={468} y={104}>write turn</Label>
+      <Label x={468} y={104}>store</Label>
       <path d="M555 190 V152 H454" {...dashed} />
-      <Label x={468} y={172}>notify</Label>
+      <Label x={468} y={146}>stream back</Label>
       <Step x={555} y={171} n={3} />
 
       {/* Worker -> DB */}
       <path d="M450 322 H625 V304" {...line} />
-      <Label x={468} y={315}>lease · write</Label>
+      <Label x={468} y={315}>results</Label>
 
       {/* Worker -> external bus */}
       <path d="M450 360 H740" stroke={INK} strokeWidth={1.4} fill="none" />
@@ -178,8 +173,8 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
       <path d="M740 470 H771" {...line} />
 
       {/* Right column */}
-      <Box x={775} y={50} w={240} h={60} title="GPT-6 Luna" lines={["understand + write"]} />
-      <Box x={775} y={166} w={240} h={60} title="Transit MCP server" lines={["six tools"]} />
+      <Box x={775} y={50} w={240} h={60} title="GPT-6 Luna" lines={["agent with tools"]} />
+      <Box x={775} y={166} w={240} h={60} title="Transit MCP server" lines={["places · journeys · departures"]} />
       <path d="M835 226 V252" {...line} />
       <path d="M955 226 V252" {...line} />
       <Box x={775} y={256} w={118} h={60} title="OpenTripPlanner" lines={["national graph"]} size={13} />
@@ -191,8 +186,8 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
       <Label x={560} y={552} anchor="middle">push notifications · Live Activity updates</Label>
 
       {/* Observability note */}
-      <Label x={470} y={478}>JSON logs → Cloud Monitoring</Label>
-      <Label x={470} y={496}>timings → Langfuse (EU)</Label>
+      <Label x={470} y={478}>Logs and alerts → Cloud Monitoring</Label>
+      <Label x={470} y={496}>Infrastructure → Terraform</Label>
     </svg>
   );
 }
