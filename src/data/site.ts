@@ -102,7 +102,7 @@ export const proofs = [
   {
     value: "8,000+ users",
     label: "Afrik Delices · ~50 daily active",
-    href: "https://afrikdelices.com/",
+    href: "/afrikdelices",
   },
 ] as const;
 
@@ -432,7 +432,10 @@ export const projects: readonly Project[] = [
       src: "/images/projects/afrik-delices-hero.webp",
       alt: "Afrik Delices home page: \"Toute l'Afrique. À votre table.\" beside three phones showing the app",
     },
-    links: [{ label: "See it live", href: "https://afrikdelices.com/" }],
+    links: [
+      { label: "Read the story", href: "/afrikdelices" },
+      { label: "See it live", href: "https://afrikdelices.com/" },
+    ],
   },
   {
     slug: "studenthub",

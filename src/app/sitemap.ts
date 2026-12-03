@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { profile } from "@/data/site";
 
-const paths = ["", "/work", "/mobyia", "/about"];
+const paths = ["", "/work", "/mobyia", "/afrikdelices", "/about"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({
