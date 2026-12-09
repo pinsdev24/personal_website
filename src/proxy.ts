@@ -8,6 +8,15 @@ import { LOCALE_COOKIE, isLocale, localeFromAcceptLanguage } from "@/i18n/config
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
+  // next.config.ts turns off Next's own trailing slash redirect (for /lumen), so this
+  // site's pages do it here: "/about/" goes to "/about". Read from a plain URL:
+  // nextUrl.pathname hides the slash and puts it back when serialized.
+  const raw = new URL(request.url);
+  if (raw.pathname.length > 1 && raw.pathname.endsWith("/")) {
+    raw.pathname = raw.pathname.replace(/\/+$/, "");
+    return NextResponse.redirect(raw, 308);
+  }
+
   if (pathname === "/fr" || pathname.startsWith("/fr/")) return NextResponse.next();
 
   // "/en/..." is only an internal path: send people to the clean URL.
@@ -37,6 +46,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API routes, Next internals and any file with an extension (images, sitemap.xml…).
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  // Skip API routes, Next internals, any file with an extension (images, sitemap.xml…)
+  // and /lumen, which next.config.ts rewrites to the Lumen demo.
+  matcher: ["/((?!api|_next|lumen|.*\\..*).*)"],
 };
