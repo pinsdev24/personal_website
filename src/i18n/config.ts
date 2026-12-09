@@ -10,11 +10,21 @@ export function isLocale(value: string | undefined): value is Locale {
 }
 
 /**
+ * Paths this site serves from another app through a rewrite (next.config.ts), with no
+ * French version: they keep their URL in both languages and are not client-side routes.
+ */
+const rewrittenPaths = ["/lumen"];
+
+export function isRewrittenPath(href: string): boolean {
+  return rewrittenPaths.some((p) => href === p || href.startsWith(`${p}/`));
+}
+
+/**
  * English lives at unprefixed URLs ("/about"), French under "/fr" ("/fr/about").
  * Turns an internal href into the one for `lang`. Outside links are left alone.
  */
 export function localeHref(lang: Locale, href: string): string {
-  if (!href.startsWith("/") || lang === defaultLocale) return href;
+  if (!href.startsWith("/") || lang === defaultLocale || isRewrittenPath(href)) return href;
   if (href === "/") return "/fr";
   if (href.startsWith("/#")) return `/fr${href.slice(1)}`;
   return `/fr${href}`;

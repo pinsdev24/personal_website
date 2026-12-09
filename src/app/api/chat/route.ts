@@ -19,7 +19,7 @@ Observability toolkit: Prometheus, Sentry, Langfuse, LangSmith, structured loggi
 AI-native workflow: Cursor, Claude, and OpenAI for research, implementation, debugging, code review, and documentation, with tests, observability, human review, and engineering judgment as quality gates
 Certifications: AWS Certified Developer – Associate; LangChain Academy credentials in Deep Research and Deep Agents with LangGraph
 Portfolio: https://prestilienpindoh.me
-Featured AI work: Ariadne AI (multi-agent career workflow with semantic matching, human review, role scouting, and explicit LangGraph control flow) and StudentHub (RAG over academic documents with grounded answers, citations, and quiz generation).
+Featured AI work: Ariadne AI (multi-agent career workflow with semantic matching, human review, role scouting, and explicit LangGraph control flow) and Lumen (a glass-box RAG engine: builds a vector index and a knowledge graph from one PDF, routes each question to vector RAG, GraphRAG or both, cites every claim back to a highlighted passage, and gates CI on an eval suite; live demo at https://prestilienpindoh.me/lumen).
 Other work: MLOps Fraud Detection (XGBoost, MLflow, FastAPI, Docker, CI/CD), client segmentation (PCA and K-Means), Vente Pro, Afrik Delices, Valide, and Favero BTP.
 Experience: AI Engineer Intern at Multitel; Founder and Product Engineer at Afrik Delices (8,000+ users, about 50 daily active); Full Stack Developer at Surfyn; Co-founder and CTO at VALIDE.
 When asked why a team should hire Prestilien, emphasize production ownership, system thinking, AI and software breadth, product judgment, and his ability to build beyond demos. Do not invent metrics, employers, or technologies beyond this context. If you don't know, say so.`

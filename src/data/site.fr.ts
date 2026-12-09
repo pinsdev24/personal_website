@@ -44,12 +44,12 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
     links: ["Lire l'histoire", "Voir en ligne"],
     alt: "Page d'accueil d'Afrik Delices : « Toute l'Afrique. À votre table. » à côté de trois téléphones montrant l'app",
   },
-  studenthub: {
-    kind: "IA ancrée dans les sources",
+  lumen: {
+    kind: "Moteur RAG transparent",
     blurb:
-      "Un assistant académique qui répond à partir des supports de cours, cite ses sources et transforme les documents en quiz.",
-    links: ["Voir en ligne"],
-    alt: "StudentHub : les PDF d'un cours à gauche et l'assistant qui répond en citant sa source à droite",
+      "Déposez un PDF et regardez chaque étape tourner : un index vectoriel et un graphe de connaissances construits à partir du même document, un routeur qui choisit RAG vectoriel, GraphRAG ou les deux selon la question, et chaque affirmation reliée au passage qui la justifie. Mesuré par une suite d'évaluations qui bloque la CI.",
+    links: ["Essayer la démo", "Voir le code"],
+    alt: "L'explorateur du graphe de connaissances de Lumen : les entités et relations d'un PDF, une communauté mise en évidence et son rapport à côté",
   },
   "multilingual-speech-representations": {
     kind: "Recherche de master",
@@ -198,7 +198,7 @@ export const fr: Content = {
       },
       {
         title: "Construit une IA qu'on peut vérifier",
-        body: "StudentHub répond à partir des supports de cours en citant ses sources, Ariadne fait tourner des agents au flux de contrôle explicite, et le pipeline de détection de fraude va de l'expérience au conteneur.",
+        body: "Ariadne fait tourner des agents au flux de contrôle explicite, et le pipeline de détection de fraude va de l'expérience au conteneur, chaque exécution suivie.",
         lesson: "Une fonctionnalité d'IA ne vaut que ce qu'on peut vérifier : des sources, des étapes et des métriques valent mieux qu'un prompt astucieux.",
         image: { ...en.journey.stops[2].image!, alt: "Boucle d'agent dessinée à la main : une requête va à l'agent, qui décide s'il a besoin d'un outil (recherche, web, base de données, API), observe le résultat et boucle jusqu'à la réponse finale", caption: "La boucle d'agent : décider, appeler un outil, observer, répondre" },
       },
@@ -270,7 +270,7 @@ export const fr: Content = {
     ...en.selected,
     kicker: "Projets choisis",
     title: "Ce que j'ai construit et livré.",
-    lede: "Un produit IA mené de l'idée à la bêta, un produit food-tech que j'ai fondé, et un assistant qui cite ses sources.",
+    lede: "Un produit IA mené de l'idée à la bêta, un moteur RAG qui montre son travail, et un produit food-tech que j'ai fondé.",
     seeMore: "Tous les projets",
   },
   work: {
