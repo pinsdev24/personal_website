@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NEW_TAB, localeHref, type Locale } from "@/i18n/config";
+import { NEW_TAB, isRewrittenPath, localeHref, type Locale } from "@/i18n/config";
 
 /** A project link: internal pages (e.g. a case study) stay in the tab; outside links open a new one. */
 export default function ProjectLink({
@@ -32,6 +32,15 @@ export default function ProjectLink({
     </span>
   );
 
+  // A page served by another app (e.g. the Lumen demo): same tab, but a full page load.
+  if (internal && isRewrittenPath(rawHref)) {
+    return (
+      <a href={href} className={className} {...aria}>
+        {children}
+        {sr}
+      </a>
+    );
+  }
   if (internal) {
     return (
       <Link href={href} className={className} {...aria}>

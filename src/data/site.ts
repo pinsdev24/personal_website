@@ -212,8 +212,8 @@ export const journey = {
     {
       year: "2025",
       title: "Built AI you can check",
-      tag: "StudentHub · Ariadne · MLOps",
-      body: "StudentHub answers from course material and cites its sources, Ariadne runs agents with explicit control flow, and the fraud pipeline goes from experiment to container.",
+      tag: "Ariadne · MLOps",
+      body: "Ariadne runs agents with explicit control flow, and the fraud pipeline goes from experiment to container with every run tracked.",
       lesson: "An AI feature is only as good as what you can verify: sources, steps and metrics beat a clever prompt.",
       image: {
         src: "/images/journey/production-ai-agent-loop.png",
@@ -420,6 +420,24 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "lumen",
+    title: "Lumen",
+    category: "ai",
+    kind: "Glass-box RAG engine",
+    blurb:
+      "Upload a PDF and watch every stage run: a vector index and a knowledge graph built from the same document, a router that picks vector RAG, GraphRAG or both per question, and every claim cited back to its passage. Measured by an eval suite that gates CI.",
+    year: "2026",
+    tags: ["RAG", "GraphRAG", "pgvector", "Neo4j", "FastAPI", "Evals"],
+    image: {
+      src: "/images/projects/lumen-graph.webp",
+      alt: "Lumen's knowledge graph explorer: entities and relations from a PDF, one community highlighted and its report alongside",
+    },
+    links: [
+      { label: "Try the demo", href: "/lumen" },
+      { label: "Read the code", href: "https://github.com/pinsdev24/lumen" },
+    ],
+  },
+  {
     slug: "afrik-delices",
     title: "Afrik Delices",
     category: "product",
@@ -435,23 +453,6 @@ export const projects: readonly Project[] = [
     links: [
       { label: "Read the story", href: "/afrikdelices" },
       { label: "See it live", href: "https://afrikdelices.com/" },
-    ],
-  },
-  {
-    slug: "studenthub",
-    title: "StudentHub",
-    category: "ai",
-    kind: "Grounded AI",
-    blurb:
-      "An academic assistant that answers from course material, cites its sources and turns documents into quizzes.",
-    year: "2025",
-    tags: ["RAG", "PDF processing", "Citations"],
-    image: {
-      src: "/images/projects/studenthub-chat.webp",
-      alt: "StudentHub: a course's PDFs on the left and the assistant answering with a cited source on the right",
-    },
-    links: [
-      { label: "See it live", href: "https://studenthub-frontend.vercel.app/" },
     ],
   },
   {
@@ -597,9 +598,9 @@ export const projects: readonly Project[] = [
 export const selected = {
   kicker: "Selected work",
   title: "Things I have built and shipped.",
-  lede: "An AI product taken from idea to beta, a food-tech product I founded, and an assistant that cites its sources.",
+  lede: "An AI product taken from idea to beta, a RAG engine that shows its work, and a food-tech product I founded.",
   /** The curated tier on the home page, in display order (project slugs). Three is the sweet spot. */
-  slugs: ["mobyia", "afrik-delices", "studenthub"],
+  slugs: ["mobyia", "lumen", "afrik-delices"],
   seeMore: "All projects",
 } as const;
 
