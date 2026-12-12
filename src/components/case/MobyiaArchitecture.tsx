@@ -99,8 +99,8 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
       <title id="mob-arch-title">Mobyia architecture</title>
       <desc id="mob-arch-desc">
         The iPhone app talks to the API, which stores each turn in PostgreSQL and hands it to the
-        worker. The worker runs the assistant: an agent on GPT-6 Luna that calls the transit MCP
-        server, which uses OpenTripPlanner and the operators’ live feeds. Results stream back to the
+        worker. The worker runs the assistant: an agent on GPT-6 Luna, with Claude Haiku as fallback, that calls the transit MCP
+        server, which uses OpenTripPlanner and the operators’ live feeds and service alerts. Results stream back to the
         app. The worker also follows trips and sends push notifications and Live Activity updates.
       </desc>
       <defs>
@@ -116,7 +116,7 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
       <Label x={776} y={158}>transit-be-mcp · own repo</Label>
 
       {/* App */}
-      <Box x={20} y={240} w={150} h={100} title="iPhone app" lines={["SwiftUI · iOS 26", "Live Activity"]} />
+      <Box x={20} y={232} w={150} h={116} title="iPhone app" lines={["SwiftUI · iOS 18+", "Live Activity", "widget · Siri"]} />
 
       {/* App <-> API */}
       <path d="M170 280 H200 V133 H246" {...line} markerStart="url(#mob-arrow)" />
@@ -173,12 +173,12 @@ export default function MobyiaArchitecture({ className = "" }: { className?: str
       <path d="M740 470 H771" {...line} />
 
       {/* Right column */}
-      <Box x={775} y={50} w={240} h={60} title="GPT-6 Luna" lines={["agent with tools"]} />
+      <Box x={775} y={50} w={240} h={60} title="GPT-6 Luna" lines={["Claude Haiku as fallback"]} />
       <Box x={775} y={166} w={240} h={60} title="Transit MCP server" lines={["places · journeys · departures"]} />
       <path d="M835 226 V252" {...line} />
       <path d="M955 226 V252" {...line} />
       <Box x={775} y={256} w={118} h={60} title="OpenTripPlanner" lines={["national graph"]} size={13} />
-      <Box x={898} y={256} w={117} h={60} title="GTFS-RT" lines={["live feeds"]} size={13} />
+      <Box x={898} y={256} w={117} h={60} title="GTFS-RT" lines={["live · alerts"]} size={13} />
       <Box x={775} y={440} w={240} h={60} title="Apple Push" lines={["alerts · Live Activities"]} />
 
       {/* Push back to the phone */}
