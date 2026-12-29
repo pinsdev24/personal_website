@@ -407,12 +407,12 @@ export const projects: readonly Project[] = [
     category: "ai",
     kind: "Case study · iOS app & cloud backend",
     blurb:
-      "Belgian public transport in one sentence, in French, Dutch or English: an LLM agent chosen by benchmark, a national trip planner across four operators and real-time trip following, owned end to end up to a TestFlight beta.",
+      "Belgian public transport in one sentence, in French, Dutch or English: an LLM agent chosen by benchmark, one trip planner across four operators and guidance that follows the real vehicle, owned end to end from the first idea to the App Store submission.",
     year: "2026",
     tags: ["SwiftUI", "LLM agent", "OpenTripPlanner", "GTFS-RT", "Google Cloud", "Terraform"],
     image: {
-      src: "/images/mobyia/mobyia-card.webp",
-      alt: "Three Mobyia iPhone screens: a conversation with journey cards, the home screen and a journey with its map",
+      src: "/images/mobyia/mobyia-trip-card.webp",
+      alt: "Three Mobyia iPhone screens: a conversation with its journeys, the platform to go to during a trip, and the Lock Screen following a bus",
     },
     links: [
       { label: "Read the case study", href: "/mobyia" },

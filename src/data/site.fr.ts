@@ -20,9 +20,9 @@ const projectWords: Record<string, { kind: string; blurb: string; links?: string
   mobyia: {
     kind: "Étude de cas · app iOS & backend cloud",
     blurb:
-      "Les transports publics belges en une phrase, en français, néerlandais ou anglais : un agent LLM choisi sur banc d'essai, un planificateur national couvrant quatre opérateurs et le suivi en temps réel, porté de bout en bout jusqu'à une bêta TestFlight.",
+      "Les transports publics belges en une phrase, en français, néerlandais ou anglais : un agent LLM choisi sur banc d'essai, un seul planificateur pour quatre opérateurs et un guidage qui suit le vrai véhicule, porté de bout en bout, de l'idée à la soumission sur l'App Store.",
     links: ["Lire l'étude de cas", "Page produit"],
-    alt: "Trois écrans iPhone de Mobyia : une conversation avec des cartes de trajet, l'écran d'accueil et un trajet avec sa carte",
+    alt: "Trois écrans iPhone de Mobyia : une conversation avec ses trajets, le quai où aller pendant un trajet et l'écran verrouillé qui suit un bus",
   },
   "ariadne-ai": {
     kind: "Système agentique · prototype inachevé",

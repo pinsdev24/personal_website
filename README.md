@@ -40,7 +40,7 @@ case study is English only for now and says so on the French site.
 | `/`     | Recruiter-first home: role, availability and proof on the first screen, three selected projects, experience, skills, research & certifications, contact |
 | `/about` | A short personal intro, the thread (one compact row per chapter with what it taught), the published paper in detail and field notes |
 | `/work` | Every project in one grid with filter pills by type, curated projects first, then a pointer to GitHub |
-| `/mobyia` | Case study of Mobyia: brief, screens, an architecture figure, six engineering decisions, the model evaluation, errata, a dated timeline and what comes next |
+| `/mobyia` | Case study of Mobyia: brief, the product in three screens, an architecture figure, six key decisions, what was measured, a dated timeline and what comes next |
 
 The selected-work section shows three curated projects as cards; it stacks on
 mobile. Set `profile.cv` in the data file to a PDF in `public/cv/` and the
@@ -61,8 +61,9 @@ version of this portfolio (still in `src/legacy/`) or from the owner.
 All copy for `/mobyia` lives in [`src/data/mobyia.ts`](src/data/mobyia.ts); every figure comes from the
 plans, audits and benchmarks in the (private) mobyia and transit-be-mcp repositories. The architecture
 figure is an inline SVG in `src/components/case/MobyiaArchitecture.tsx`. Screens are in
-`public/images/mobyia/` (WebP, 780px wide, from the raw App Store captures). A project link whose
-`href` starts with `/` opens in the same tab (see `ProjectLink`).
+`public/images/mobyia/` (WebP, 780px wide, from `design/appstore/captures/en` in the mobyia repository, which are
+cleaned of any position or name). The page keeps three screens on purpose: the product page shows the
+rest. A project link whose `href` starts with `/` opens in the same tab (see `ProjectLink`).
 
 ### Images
 

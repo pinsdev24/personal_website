@@ -18,7 +18,7 @@ export const caseStudy = {
   seo: {
     title: "Mobyia, a case study",
     description:
-      "How I built Mobyia end to end: an iOS assistant for Belgian public transport in French, Dutch and English, with an LLM agent chosen by benchmark, a national trip planner, real-time trip following with disruption alerts, a widget and Siri, and a production setup on Google Cloud.",
+      "How I built Mobyia end to end: an iPhone assistant for Belgian public transport in French, Dutch and English, with an LLM agent chosen by benchmark, trip following based on where the vehicle really is, and a production setup on Google Cloud.",
   },
   folio: "Case study · No. 01",
   back: "All work",
@@ -27,20 +27,21 @@ export const caseStudy = {
     kicker: "Mobyia · iOS app and cloud backend",
     titleStart: "Belgian public transport,",
     titleEmphasis: "in one sentence.",
-    lede: "Mobyia is an iPhone assistant for getting around Belgium by train, tram, bus and metro. You type “Atomium” or “arrive in Liège before 9”, in French, Dutch or English. It finds the places, plans across all four operators, checks the result against live data and follows the trip until you arrive, with a warning if a delay, a strike or works get in the way.",
+    lede: "Mobyia is an iPhone assistant for getting around Belgium by train, tram, bus and metro. You write where you are going the way you would tell a friend, in French, Dutch or English. It plans across all four operators, then guides you one step at a time until you arrive.",
     note: "I owned it end to end, autonomously: product, iOS app, backend, transit data and infrastructure.",
     cta: { label: "Visit the product page", href: productUrl },
     skip: "Skip to the key decisions",
+    figure: "One sentence, one answer",
     image: {
-      src: "/images/mobyia/home.webp",
-      alt: "Mobyia home screen: the question “Where would you like to go today?”, shortcuts for home, work and school, three example requests and a message field that says it starts from your location, leaving now",
+      src: "/images/mobyia/answer.webp",
+      alt: "Mobyia conversation: “I'm leaving from Flagey in 15 minutes, going to the Ghent opera house”, a short answer, and journeys combining bus 71, an intercity train and tram T1",
     },
   },
 
   meta: [
     { label: "Role", value: "End to end: product, design, iOS, backend, data, infrastructure" },
-    { label: "When", value: "November to December 2026, three weeks to v1.0" },
-    { label: "Status", value: "MVP acceptance passed; TestFlight beta in French, Dutch and English; App Store submission next" },
+    { label: "When", value: "November and December 2026, three weeks to v1.0" },
+    { label: "Status", value: "TestFlight beta in French, Dutch and English; submitted to the App Store" },
     {
       label: "Stack",
       value:
@@ -55,45 +56,35 @@ export const caseStudy = {
       note: "SNCB, STIB, TEC and De Lijn, with the walking in between",
     },
     {
-      value: "3",
-      label: "languages",
-      note: "French, Dutch and English, from the screens to the notifications",
+      value: "192 / 200",
+      label: "assistant turns handled right",
+      note: "everyday requests in three languages, 24 December",
     },
     {
-      value: "124 / 138",
-      label: "conversation turns handled right",
-      note: "by the production agent, against 93 for the first pipeline",
-    },
-    {
-      value: "93.9 %",
-      label: "places found in the top three",
-      note: "on 409 French and Dutch queries, up from 60.4 %",
-    },
-    {
-      value: "≤ 45 s",
-      label: "from a live change to the alert",
-      note: "worst case over replayed disruption scenarios",
+      value: "3,072",
+      label: "real trips replayed",
+      note: "to check trip following against what the vehicles really did",
     },
     {
       value: "32 / 33",
-      label: "real trips planned as expected",
-      note: "on a replay bench of everyday Belgian journeys, up from 28",
+      label: "reference journeys as expected",
+      note: "everyday Belgian trips, from a campus bus to an intercity train",
     },
   ],
 
   sections: {
     brief: { number: "01", label: "The brief", title: "Small country, four networks." },
-    product: { number: "02", label: "The product", title: "Ask, compare, follow." },
+    product: { number: "02", label: "The product", title: "One sentence, then one step at a time." },
     system: { number: "03", label: "The system", title: "The shape of it." },
-    decisions: { number: "04", label: "Key decisions", title: "Eight calls that shaped it." },
-    evaluation: { number: "05", label: "Measured", title: "Choosing the architecture on evidence." },
-    timeline: { number: "06", label: "Timeline", title: "Five weeks, dated." },
+    decisions: { number: "04", label: "Key decisions", title: "Six calls that shaped it." },
+    evaluation: { number: "05", label: "Measured", title: "Checked against real trips." },
+    timeline: { number: "06", label: "Timeline", title: "Seven weeks, dated." },
     next: { number: "07", label: "Next", title: "Where it goes from here." },
   },
 
   brief: {
     paragraphs: [
-      "Belgium is small, but its public transport is not simple. Trains are national; buses, trams and metros belong to one operator per region. There are two main languages, four apps and four sets of data feeds. A trip from a street near Mons to a campus in Charleroi can mix a TEC bus and an SNCB train, and the person planning it thinks in places such as “the station” or “my school”, not in stop codes.",
+      "Belgium is small, but its public transport is not simple. Trains are national; buses, trams and metros belong to one operator per region. There are two main languages, four apps and four sets of data feeds. Going from Flagey, in Brussels, to the opera house in Ghent takes a STIB bus, an SNCB train and a De Lijn tram, and the person making the trip thinks of “the opera”, not of stop codes.",
       "The goal was simple to say: describe the trip in a sentence, get journeys you can trust, and be told when the plan breaks.",
     ],
     constraints: [
@@ -112,79 +103,43 @@ export const caseStudy = {
     ],
   },
 
-  screens: {
-    note: "Screens from the current TestFlight build, shown in English. The app also runs in French and Dutch.",
-    items: [
-      {
-        src: "/images/mobyia/conversation.webp",
-        alt: "Conversation: the request “Brussels midi to Porte de Namur”, a short answer and journey cards with times, lines, walking and an indicative price",
-        caption: "One sentence in, journeys out. Each card says which times are scheduled and which are live.",
-      },
-      {
-        src: "/images/mobyia/journey.webp",
-        alt: "Your journey: departure, arrival and duration, a map of the route, the first step with its platform and delay, and a Follow this journey button",
-        caption: "Your journey on one page. Follow it with a single tap.",
-      },
-      {
-        src: "/images/mobyia/steps-fare.webp",
-        alt: "Journey steps with a bus, stops and walking directions, followed by an indicative price of about 2.70 euros with a Brupass ticket",
-        caption: "Every step, platform and stop, with an indicative price clearly labelled as one.",
-      },
-      {
-        src: "/images/mobyia/lock-screen.webp",
-        alt: "Lock screen with a Mobyia Live Activity: the connection to bus 71 is missed and an alternative is proposed",
-        caption: "Followed trips stay on the Lock Screen. A missed connection comes with an alternative.",
-      },
-      {
-        src: "/images/mobyia/departures.webp",
-        alt: "Next departures from Bruxelles-Midi: trains with their destination, platform and minutes to departure",
-        caption: "Next departures from any stop, train, tram, bus or metro.",
-      },
-      {
-        src: "/images/mobyia/suggestions.webp",
-        alt: "Journey cards followed by suggestions: later departures, choose another time, less walking and the return journey",
-        caption: "The next question is one tap away: later, less walking, or the way back.",
-      },
-    ],
-    featuresTitle: "What it does",
+  product: {
+    lede: "Asking takes one sentence. After that, the app shows one thing at a time: the line, the platform or the stop to look for around you.",
     features: [
       {
-        title: "Your language",
-        body: "French, Dutch or English, in the app, the answers and the alerts. The assistant replies in the language you write in.",
-      },
-      {
         title: "A real conversation",
-        body: "Ask a follow-up about a line or a departure, say thanks, change your mind. The assistant answers the question asked.",
+        body: "Ask for later, for the way back, or whether it is direct. If a place is ambiguous, you pick it on a small map.",
       },
       {
-        title: "Next steps, one tap away",
-        body: "Under each answer: later departures, the return trip, less walking. A chosen time is confirmed before anything is sent.",
+        title: "One instruction at a time",
+        body: "Leave in 3 minutes. Go to platform 2. Get off at Gare Centrale. The map follows the trip.",
       },
       {
-        title: "Saved places",
-        body: "Home, work and school, understood whatever language they were saved in.",
+        title: "Live, and honest about it",
+        body: "The countdown follows the vehicle itself, and a line under it says whether the time is live or only scheduled.",
       },
       {
-        title: "Memory, by consent",
-        body: "“My usual train” works once you have agreed to remember it. Every fact can be edited, paused or deleted.",
+        title: "Put your phone away",
+        body: "It buzzes before your stop, and warns you when a delay, a strike or a tight connection changes the plan, with another way to get there.",
       },
       {
-        title: "Four real choices",
-        body: "Up to four options, different trains first. Late at night, the first journeys of the morning instead of “nothing found”.",
-      },
-      {
-        title: "Told when it changes",
-        body: "Delays, cancellations, platform changes and missed connections, with an alternative, and strikes, works or detours announced on the lines you follow.",
-      },
-      {
-        title: "An indicative price",
-        body: "A full-fare estimate for each option, across the four operators, always marked as an estimate.",
-      },
-      {
-        title: "Widget and Siri",
-        body: "Your next journey on the Home Screen. Ask Siri for your next train, or to get you home, to work or to school.",
+        title: "The everyday parts",
+        body: "Saved places, habits remembered only if you agree, an indicative price, a widget and Siri.",
       },
     ],
+    screens: [
+      {
+        src: "/images/mobyia/platform.webp",
+        alt: "During a trip: “Go to platform 2”, in 9 minutes, live, two stops away, under a map of the station with the platform highlighted",
+        caption: "At the station: the platform to look for, and the time left.",
+      },
+      {
+        src: "/images/mobyia/lock-screen-bus-71.webp",
+        alt: "Lock Screen: a countdown saying bus 71 is 9 stops away, and an alert about a tight connection that names the next bus to take",
+        caption: "On the Lock Screen: where the bus is, and what to do if the connection gets tight.",
+      },
+    ],
+    more: "The product page shows the whole trip",
   },
 
   system: {
@@ -207,7 +162,7 @@ export const caseStudy = {
       },
       {
         title: "Follow",
-        body: "Followed trips are checked against live data and service alerts, with a notification and a Lock Screen update when something changes.",
+        body: "The trip follows the vehicle seen in the operators’ live feeds, with a notification and a Lock Screen update when something changes.",
       },
     ],
     transit:
@@ -217,43 +172,33 @@ export const caseStudy = {
   decisions: [
     {
       title: "An agent, chosen by a benchmark.",
-      body: "The first version was an agent that picked its own tools, and it was slow, so I replaced it with a fast, fixed pipeline. The beta showed the other side: the pipeline only understood the phrasings it was built for. Instead of arguing, I measured the pipeline, a tool-calling agent and a hybrid on the same multi-turn conversations.",
-      result: "The agent won clearly. It runs in production behind a switch, with the pipeline as automatic fallback.",
+      body: "My first agent was slow, so I replaced it with a fast, fixed pipeline. The beta showed the other side: the pipeline only understood the phrasings it was built for. Instead of arguing, I ran a pipeline, a hybrid and a tool-calling agent through the same conversations.",
+      result: "The agent came first and runs in production, with the pipeline as automatic fallback.",
     },
     {
-      title: "Journeys judged on real trips.",
-      body: "An audit in December compared Mobyia’s answers with everyday trips, from a campus bus to an intercity train. I turned those trips into a free replay bench against the production planner, and every routing change now goes through it.",
-      result: "32 of 33 trips planned as expected, up from 28. Four options with distinct trains, a morning search at night, and a planner rebuilt every week.",
+      title: "Follow the vehicle, not the clock.",
+      body: "The first version counted down from the timetable, whatever the bus was doing. Now the vehicle seen by its operator decides, late or early. The four operators publish very different things, so each one is read in its own way, and the timetable is only the last resort.",
+      result: "A live vehicle a few minutes before boarding on over 90 % of replayed trips, on all four networks.",
     },
     {
-      title: "Finding the right place is the real product.",
-      body: "“Gent”, “Brussel-Zuid”, a school’s acronym, a typo. I built a reference set of 409 French and Dutch queries with their expected location, and a resolver that brings stops, addresses and points of interest together. When it is not sure, the app asks instead of guessing.",
-      result: "93.9 % of the reference set in the top three, up from 60.4 %.",
+      title: "One screen, one thing to look for.",
+      body: "The app used to show everything it knew. In December I redesigned it around what you need right now, in the street or on the platform: a line number, a platform, the name of a stop. Details stay one tap away.",
+      result: "A new design from sign-in to the Lock Screen, in light and dark mode.",
     },
     {
-      title: "Real time, measured before it was promised.",
-      body: "Before building alerts, I measured what the operators’ live feeds actually publish. Coverage was lower than expected and uneven between operators, so alerts cover what is reliable, and the app says plainly when live data is not available yet.",
-      result: "On replayed scenarios (a delay, a platform change, a missed connection, a cancellation) the alert went out within 45 s.",
-    },
-    {
-      title: "Production, reproducible from the repository.",
-      body: "Google Cloud, described in Terraform and deployed by CI from a version tag, with no keys stored in GitHub. Alerts, a dashboard, crash reporting, per-account limits, a daily model budget and App Check were in place before the first tester.",
-      result: "A release is one tag. Changing the assistant’s architecture or its model provider is one line of configuration.",
-    },
-    {
-      title: "An honest price, or none.",
-      body: "There is no open fare service for Belgian transport. Rather than leave the question unanswered or pretend to sell a ticket, each option shows an estimate built from the operators’ public price lists, and says so.",
-      result: "An indicative full fare on each journey, with the price list it comes from and what could make it cheaper.",
+      title: "Finding the right place is half the product.",
+      body: "“Gent”, “Brussel-Zuid”, a stop name shared by several towns, a typo. The search now covers every stop in the country in three languages, and the app asks only when there is a real doubt.",
+      result: "On 577 hand-written place names, the right stop without a question went from 50 % to 96 %.",
     },
     {
       title: "Private by design.",
-      body: "Logs carry no message, place or email address. Positions are erased after a day. The assistant remembers a habit only once you accept it, fact by fact, and memory can be switched off.",
-      result: "Data export, deletion, retention rules and a public privacy policy shipped with the beta.",
+      body: "The app asks for consent before the first message goes to an AI provider, and names the providers. During a trip, the phone’s own position is used on the phone only. The assistant remembers a habit once you accept it, fact by fact.",
+      result: "Data export, deletion and retention rules have been there since the first beta.",
     },
     {
-      title: "Three languages, one assistant.",
-      body: "Flanders and De Lijn needed Dutch before the beta could open further. The interface, the assistant, its suggestions and the notifications now speak French, Dutch and English, and the App Store listing follows.",
-      result: "Shipped in one build, with the French experience unchanged. The product page followed in all three languages.",
+      title: "Production, reproducible from the repository.",
+      body: "Google Cloud, described in Terraform and deployed by CI from a version tag, with no keys stored in GitHub. Alerts, crash reporting, per-account limits and a daily model budget were in place before the first tester.",
+      result: "A release is one tag. Changing the model provider is one line of configuration.",
     },
   ],
 
@@ -262,43 +207,37 @@ export const caseStudy = {
   },
 
   evaluation: {
-    lede: "The assistant’s architecture was picked by a benchmark, not a hunch. The same 32 multi-turn conversations, including the phrasings that tripped up the beta, went three times through each candidate, scored turn by turn.",
-    columns: ["", "Pipeline", "Hybrid", "Agent (production)"],
+    lede: "On the morning of 23 December I recorded the live feeds of the four operators, then replayed 3,072 real trips through the old and the new trip following, and compared both with what the vehicles had really done.",
+    columns: ["Before → after", "TEC", "De Lijn", "STIB", "SNCB"],
     rows: [
-      ["Turns handled right", "93 / 138", "110 / 138", "124 / 138"],
-      ["Latency, median", "3.5 s", "5.6 s", "4.4 s"],
-      ["Latency, p95", "6.4 s", "14.5 s", "7.2 s"],
+      ["Vehicle seen live, 2 to 5 min before boarding", "0 → 91 %", "9 → 94 %", "0 → 99 %", "77 → 100 %"],
+      ["“On board” shown over 30 s too early", "25 → 2 %", "22 → 2 %", "36 → 6 %", "12 → 2 %"],
+      ["Trips replayed", "1,209", "1,500", "117", "246"],
     ],
-    tableCaption: "Assistant architecture benchmark, 2 December 2026",
-    caption: "Three passes with GPT-6 Luna, 2 December 2026. No candidate invented a time or a line.",
+    tableCaption: "Trip following before and after, 23 December 2026",
+    caption: "Recorded from 7:00 to 7:40 on a school-holiday Wednesday. A school-day rush hour is still to be measured.",
     reading:
-      "The agent understood more of what people actually type, for a second more at the median and twice the model cost of the pipeline, still $0.32 per 1,000 turns. The model was chosen the same way earlier: GPT-6 Luna against Claude Haiku 5.5 on understanding, answer checks, a blind judge and cost. Luna stayed.",
+      "The assistant gets the same treatment. Its test set is 74 everyday conversations in three languages, graded on what the person actually receives: the right journeys, true times, the right language, and a question only when one is needed. On 24 December it got 192 of 200 turns right, with a median answer time of about four seconds.",
   },
 
   timeline: [
-    { date: "8 Nov", text: "Public data sources probed; first national trip-planner graph built in the cloud." },
-    { date: "13 Nov", text: "Accounts, saved conversations and a first agent, tested end to end." },
-    { date: "15 Nov", text: "Everything measured. A faster assistant and a far better place search." },
-    { date: "18 Nov", text: "Always-on trip planner and first production deployment." },
-    { date: "20 Nov", text: "Trip following, push notifications and Live Activities, tested on an iPhone." },
-    { date: "24–25 Nov", text: "Backups, usage limits, App Check, GDPR basics." },
-    { date: "27 Nov", text: "TestFlight beta open. Alerts, Terraform and CI." },
-    { date: "28 Nov", text: "v1.0.0 deployed from a tag. Assistant memory." },
-    { date: "30 Nov", text: "App Store listing and product page." },
-    { date: "1–2 Dec", text: "A more natural conversation and suggestions under each answer. Dutch and English." },
-    { date: "2 Dec", text: "Three architectures benchmarked; the tool agent goes to production." },
-    { date: "5 Dec", text: "GPT-6 Luna first, Claude Haiku as automatic fallback." },
-    { date: "11 Dec", text: "Audit of code, security and journeys. Four distinct options, a morning search at night, a weekly planner rebuild." },
-    { date: "12 Dec", text: "Disruption alerts, widget and Siri, indicative prices, iOS 18 support. MVP acceptance passed." },
+    { date: "8 Nov", text: "First national trip-planner graph, built from the operators’ open data." },
+    { date: "20 Nov", text: "Trip following, notifications and Live Activities, tested on an iPhone." },
+    { date: "27–28 Nov", text: "TestFlight beta open, then v1.0.0 deployed from a tag." },
+    { date: "2 Dec", text: "Dutch and English. The tool-calling agent wins the benchmark and goes to production." },
+    { date: "12 Dec", text: "Disruption alerts, widget, Siri and indicative prices. MVP acceptance passed." },
+    { date: "22 Dec", text: "The new design, across the whole app." },
+    { date: "23–24 Dec", text: "Trip following based on the real vehicle. A new place search and a stricter test set for the assistant." },
+    { date: "25 Dec", text: "New product page, built around one trip from Brussels to Ghent." },
+    { date: "28 Dec", text: "Submitted to the App Store." },
   ],
 
   timelineNote: "All dates 2026.",
 
   next: [
-    "Submit to the App Store, then open the beta wider in all three languages.",
-    "Bring live delays into the search itself, not only into checks and alerts.",
-    "Close the gap from 93.9 % to 99 % on places, starting with acronyms and campuses.",
-    "Keep refining trip following with what beta testers report.",
+    "Open the app to everyone, in all three languages.",
+    "Bring live delays into the journey search itself, not only into the trip.",
+    "Measure trip following again on a school-day rush hour, when delays grow instead of melting away.",
   ],
 
   closing: {

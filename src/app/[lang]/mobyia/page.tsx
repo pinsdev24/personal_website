@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: `${cs.seo.title} · ${profile.name}`,
     description: cs.seo.description,
     type: "article",
-    images: [{ url: "/images/mobyia/mobyia-card.webp", width: 1800, height: 900, alt: "Three Mobyia iPhone screens" }],
+    images: [{ url: "/images/mobyia/mobyia-trip-card.webp", width: 1800, height: 900, alt: "Three Mobyia iPhone screens" }],
   },
 };
 
@@ -130,7 +130,7 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
           <figure className="case-hero-figure">
             <div className="folio mb-4 flex justify-between gap-4 px-1">
               <span className="text-vermilion">Fig. 0</span>
-              <span>The home screen</span>
+              <span>{hero.figure}</span>
             </div>
             <Phone
               src={hero.image.src}
@@ -156,12 +156,12 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
       <Reveal>
         <dl
           aria-label="Mobyia in numbers"
-          className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-ink/50 bg-ink/30 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-ink/50 bg-ink/30 sm:grid-cols-2 lg:grid-cols-4"
         >
           {cs.stats.map((s) => (
             <div key={s.label} className="flex flex-col bg-paper px-5 py-5 md:px-6 md:py-6">
               <dt className="order-2 mt-2 font-semibold leading-snug">{s.label}</dt>
-              <dd className="order-1 display whitespace-nowrap text-4xl font-semibold md:text-5xl">{s.value}</dd>
+              <dd className="order-1 display whitespace-nowrap text-4xl font-semibold">{s.value}</dd>
               <dd className="order-3 mt-1 text-sm text-ink-soft">{s.note}</dd>
             </div>
           ))}
@@ -189,27 +189,34 @@ export default async function MobyiaCaseStudy({ params }: { params: Promise<{ la
 
       {/* 02 · Product */}
       <Section id="product" meta={sections.product} wide>
-        <ul className="case-screens">
-          {cs.screens.items.map((s, i) => (
-            <li key={s.src}>
-              <figure>
-                <Phone src={s.src} alt={s.alt} sizes="(min-width: 1024px) 300px, (min-width: 640px) 42vw, 72vw" />
-                <figcaption className="mt-4 text-[0.95rem] leading-snug">
-                  <span className="folio mr-2 text-vermilion">{String(i + 1).padStart(2, "0")}</span>
-                  {s.caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm italic text-ink-soft">{cs.screens.note}</p>
-        <div className="mt-16">
-          <h3 className="folio">{cs.screens.featuresTitle}</h3>
-          <ul className="mt-4 grid gap-px overflow-hidden border border-ink/50 bg-ink/30 sm:grid-cols-2 lg:grid-cols-3">
-            {cs.screens.features.map((f) => (
-              <li key={f.title} className="bg-card p-5">
-                <p className="font-semibold">{f.title}</p>
-                <p className="mt-2 text-[0.95rem] text-ink-soft">{f.body}</p>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-5">
+            <p className="text-lg text-ink-soft">{cs.product.lede}</p>
+            <ul className="mt-8 divide-y divide-ink/20 border-y border-ink">
+              {cs.product.features.map((f) => (
+                <li key={f.title} className="py-4">
+                  <h3 className="font-semibold">{f.title}</h3>
+                  <p className="mt-1 text-[0.95rem] text-ink-soft">{f.body}</p>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={productUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="story-link mt-6 inline-block text-[0.95rem] font-semibold"
+            >
+              {cs.product.more} <span aria-hidden="true">↗</span>
+              <NewTab />
+            </a>
+          </div>
+          <ul className="case-screens lg:col-span-7">
+            {cs.product.screens.map((s) => (
+              <li key={s.src}>
+                <figure>
+                  <Phone src={s.src} alt={s.alt} sizes="(min-width: 640px) 272px, 44vw" />
+                  <figcaption className="mt-4 text-[0.95rem] leading-snug">{s.caption}</figcaption>
+                </figure>
               </li>
             ))}
           </ul>
